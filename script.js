@@ -400,12 +400,13 @@ function completeTask(id) {
     if (!userProgress.completedTasks.includes(id)) {
         userProgress.completedTasks.push(id);
     }
+    const view = window.VixenI18n?.card(task) || task;
     userProgress.completedTaskDetails[id] = {
         id: task.id,
         level: task.level,
         environment: userProgress.environment,
-        context: typeof task.context === 'string' ? task.context : '',
-        text: task.text,
+        context: typeof view.context === 'string' ? view.context : '',
+        text: view.text,
         completedAt: new Date().toISOString(),
         reflection: ''
     };
@@ -610,8 +611,9 @@ function renderLists() {
         userProgress.activeTasks.forEach(id => {
             const t = VIXEN_DATABASE.find(x => x.id === id);
             if(t) {
-                const context = typeof t.context === 'string' && t.context.trim()
-                    ? `<p class="task-context">${t.context}</p>`
+                const view = window.VixenI18n?.card(t) || t;
+                const context = typeof view.context === 'string' && view.context.trim()
+                    ? `<p class="task-context">${escapeHtml(view.context)}</p>`
                     : '';
                 activeEl.innerHTML += `
                 <article class="task-card n${t.level}">
@@ -620,7 +622,7 @@ function renderLists() {
                         <button type="button" class="close-card-x" onclick="cancelActiveTask('${t.id}')" title="Stäng uppdrag" aria-label="Stäng uppdrag">×</button>
                     </div>
                     ${context}
-                    <p>${t.text}</p>
+                    <p>${escapeHtml(view.text)}</p>
                     <div class="card-btns">
                         <button type="button" class="done-btn" onclick="completeTask('${t.id}')">Slutfört</button>
                         <button type="button" class="skip-btn" onclick="skipTask('${t.id}')">Lägg åt sidan</button>
@@ -635,14 +637,15 @@ function renderLists() {
         userProgress.skippedTasks.forEach(id => {
             const t = VIXEN_DATABASE.find(x => x.id === id);
             if(t) {
-                const context = typeof t.context === 'string' && t.context.trim()
-                    ? `<p class="task-context">${t.context}</p>`
+                const view = window.VixenI18n?.card(t) || t;
+                const context = typeof view.context === 'string' && view.context.trim()
+                    ? `<p class="task-context">${escapeHtml(view.context)}</p>`
                     : '';
                 skippedEl.innerHTML += `
                 <article class="task-card skipped">
                     <div class="task-card-top"><span class="task-level">Nivå ${t.level} · Vilande</span></div>
                     ${context}
-                    <p>${t.text}</p>
+                    <p>${escapeHtml(view.text)}</p>
                     <button type="button" class="retry-btn" onclick="reactivateTask('${t.id}')">Ta tillbaka</button>
                 </article>`;
             }
@@ -654,15 +657,16 @@ function renderLists() {
         userProgress.completedTasks.slice().reverse().forEach(id => {
             const snapshot = userProgress.completedTaskDetails[id];
             if (isHistorySnapshot(snapshot, id)) {
+                const historyView = window.VixenI18n?.history(snapshot) || snapshot;
                 const completedAt = new Date(snapshot.completedAt);
                 const dateText = completedAt && !Number.isNaN(completedAt.getTime())
-                    ? completedAt.toLocaleDateString('sv-SE')
+                    ? completedAt.toLocaleDateString(window.VixenI18n?.lang()==='en'?'en-US':'sv-SE')
                     : snapshot.completedAt;
                 const environmentLabel = ENVIRONMENTS[snapshot.environment].label;
-                const context = snapshot.context.trim()
-                    ? `<p class=\"history-context\">${escapeHtml(snapshot.context)}</p>`
+                const context = historyView.context.trim()
+                    ? `<p class=\"history-context\">${escapeHtml(historyView.context)}</p>`
                     : '';
-                historyEl.innerHTML += `<li><div class=\"history-copy\"><span class=\"history-lvl\">N${snapshot.level} · ${escapeHtml(environmentLabel)}</span>${context}<p class=\"history-text\">${escapeHtml(snapshot.text)}</p><span class=\"history-date\">${dateText}</span><details class=\"reflection\"><summary>Reflektion</summary><textarea maxlength=\"2000\" placeholder=\"Vad tar du med dig från detta?\" onchange=\"saveReflection('${snapshot.id}', this.value)\">${escapeHtml(snapshot.reflection)}</textarea></details></div></li>`;
+                historyEl.innerHTML += `<li><div class=\"history-copy\"><span class=\"history-lvl\">N${snapshot.level} · ${escapeHtml(environmentLabel)}</span>${context}<p class=\"history-text\">${escapeHtml(historyView.text)}</p><span class=\"history-date\">${dateText}</span><details class=\"reflection\"><summary>Reflektion</summary><textarea maxlength=\"2000\" placeholder=\"Vad tar du med dig från detta?\" onchange=\"saveReflection('${snapshot.id}', this.value)\">${escapeHtml(snapshot.reflection)}</textarea></details></div></li>`;
             }
         });
     }
@@ -765,4 +769,10 @@ window.addEventListener('load', function() {
     let welcomeSeen = false;
     try { welcomeSeen = Boolean(localStorage.getItem(WELCOME_VISITED_KEY)); } catch {}
     if (!welcomeSeen) openWelcomeModal();
+});
+
+window.addEventListener('vixen-language-change', () => {
+    // Update labels and card views only; never save, redraw, or reset the setting.
+    renderLists();
+    updateWelcomeInstallButton();
 });

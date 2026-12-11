@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vixen Dare - Master Guidance</title>
+    <script src="vendor/tailwind-3.4.17.js"></script>
+    <script src="vendor/chart-4.6.3.js"></script>
+    <!-- Chosen Palette: Nude Harmony - Varma neutrala toner (#FDFCFB), sandfärgade ytor och dämpade guldaccenter (#C5A059) för en diskret och lyxig känsla. -->
+    <!-- Application Structure Plan: En avancerad SPA-dashboard som konsoliderar all text under fem huvudrubriker. "Begreppen" använder en sub-navigering för att hantera de omfattande beskrivningarna av Vixen och Hotwife samt deras energetiska skillnader. Informationsarkitekturen är optimerad för att ingen text ska gå förlorad trots den moderna layouten. -->
+    <!-- Visualization & Content Choices: 
+        1. Nivåanalys -> Mål: Jämföra dagsform och risk -> Radar Chart (Chart.js) -> Justering: En interaktiv graf för alla 5 nivåer.
+        2. Begreppsanalys -> Mål: Skilja Stag/Vixen från Hotwife -> Radar Chart + Jämförelsetabell -> Justering: Inkluderar maktbalans och aktivitetsnivå.
+        3. App-installation -> Mål: UX-förbättring -> Tydliga instruktioner för iOS/Android.
+        CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. 
+    -->
+    <style>
+        :root {
+            --bg-primary: #fdfcfb;
+            --bg-secondary: #f4eee8;
+            --accent-gold: #c5a059;
+            --text-main: #2a241e;
+            --text-muted: #5d544b;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            height: 320px;
+        }
+        .levels-chart-panel {
+            position: relative;
+            margin: 0 0 1rem;
+            padding: 0.35rem 0.75rem;
+            background: rgba(253, 252, 251, 0.98);
+            border: 1px solid rgba(197, 160, 89, 0.22);
+            border-radius: 1.5rem;
+            box-shadow: 0 12px 28px rgba(42, 36, 30, 0.1);
+            backdrop-filter: blur(12px);
+        }
+        .tab-active {
+            border-bottom: 3px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        .subtab-active {
+            background-color: var(--accent-gold);
+            color: white;
+            box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
+        }
+        .nude-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -41px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-gold);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .tab-content { transition: opacity 0.3s ease-in-out; }
+        #content-levels { scroll-margin-top: 96px; }
+        @media (max-width: 640px) {
+            .levels-chart-panel {
+                position: relative;
+                top: auto;
+                z-index: auto;
+                margin-left: 0;
+                margin-right: 0;
+                padding: 0;
+                background: transparent;
+                border: 0;
+                box-shadow: none;
+                backdrop-filter: none;
+            }
+            .levels-chart-panel .chart-container { height: 250px; }
+        }
+
+        /* Vixen Dare dark luxury theme */
+        html, body {
+            background-color: #080808;
+            background-image:
+                radial-gradient(circle at 50% -8%, rgba(197, 160, 89, 0.15), transparent 34rem),
+                radial-gradient(circle at 100% 45%, rgba(117, 18, 35, 0.12), transparent 32rem);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        body { color: #e0e0e0; }
+        nav {
+            background: rgba(8, 8, 8, 0.91) !important;
+            border-color: rgba(197, 160, 89, 0.18) !important;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.38) !important;
+        }
+        .guide-logo {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            animation: guideGoldPulse 3s ease-in-out infinite alternate;
+        }
+        .guide-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transform: scale(1.08);
+            clip-path: circle(46%);
+        }
+        @keyframes guideGoldPulse {
+            from { box-shadow: 0 0 8px rgba(197, 160, 89, 0.35); }
+            to { box-shadow: 0 0 28px rgba(197, 160, 89, 0.85); }
+        }
+        main { position: relative; }
+        main::before {
+            content: '';
+            position: absolute;
+            inset: -20px 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(197,160,89,.55), transparent);
+        }
+        .nude-card,
+        .levels-chart-panel {
+            color: #ded6cd;
+            background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(15,15,15,.92)) !important;
+            border-color: rgba(197,160,89,.25) !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 20px 48px rgba(0,0,0,.28);
+        }
+        .bg-stone-50,
+        .bg-white,
+        .bg-white\/50 {
+            background-color: rgba(255,255,255,.035) !important;
+        }
+        .bg-red-50 { background-color: rgba(90, 10, 20, .24) !important; }
+        .border-stone-50,
+        .border-stone-100,
+        .border-stone-200 { border-color: rgba(197,160,89,.16) !important; }
+        .text-stone-900,
+        .text-stone-800,
+        .text-stone-700 { color: #eee5dc !important; }
+        .text-stone-600 { color: #c7b9aa !important; }
+        .text-stone-500 { color: #a99a8b !important; }
+        .text-stone-400 { color: #756c64 !important; }
+        .text-muted { color: #a99a8b; }
+        .backup-help-button {
+            width: 100%; display: flex; justify-content: space-between; align-items: center;
+            gap: 1rem; padding: 1rem; text-align: left; border-radius: 12px;
+            background: linear-gradient(135deg, #211c14, #101010);
+            border: 1px solid #806837; color: #e0c384; font-size: 14px; font-weight: 400;
+            cursor: pointer;
+        }
+        .backup-help-button:hover { border-color: #d8b66f; background: #272016; }
+        .backup-help-button:focus-visible { outline: 2px solid #e0c384; outline-offset: 3px; }
+        .backup-help-copy { font-size: 14px; line-height: 1.8; color: #c7b9aa; }
+        .backup-help-copy h4 { color: #e0c384; font-weight: 500; }
+        .tab-btn {
+            padding-left: 2px;
+            padding-right: 2px;
+            transition: color .25s, border-color .25s, text-shadow .25s;
+        }
+        .tab-active {
+            color: #d8b66f !important;
+            border-bottom-color: #c5a059;
+            text-shadow: 0 0 18px rgba(197,160,89,.32);
+        }
+        .subtab-active {
+            color: #0a0908 !important;
+            background: linear-gradient(135deg, #e0c384, #a77f35) !important;
+            box-shadow: 0 8px 24px rgba(197,160,89,.2);
+        }
+        .subnav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .subnav-icon {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,.45));
+        }
+        .concept-structure-list li {
+            display: grid;
+            grid-template-columns: 46px minmax(0, 1fr);
+            align-items: center;
+            gap: 12px;
+        }
+        .concept-icon-shell {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba(197, 160, 89, .24);
+            border-radius: 14px;
+            background: radial-gradient(circle at 50% 35%, rgba(197,160,89,.13), rgba(8,8,8,.35) 72%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 7px 18px rgba(0,0,0,.22);
+        }
+        .concept-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,.48));
+        }
+        table { background: rgba(12,12,12,.7) !important; }
+        thead tr { background: rgba(197,160,89,.08) !important; }
+        footer {
+            background: rgba(8,8,8,.92) !important;
+            border-color: rgba(197,160,89,.18) !important;
+            box-shadow: 0 -14px 38px rgba(0,0,0,.3);
+        }
+        footer a {
+            color: #d9b76f !important;
+            background: linear-gradient(135deg, rgba(197,160,89,.18), rgba(197,160,89,.035)) !important;
+            border: 1px solid #c5a059;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 28px rgba(0,0,0,.35) !important;
+        }
+        footer a:hover {
+            border-color: #e4c783;
+            box-shadow: 0 0 0 4px rgba(197,160,89,.08), 0 10px 30px rgba(0,0,0,.38) !important;
+        }
+        @media (max-width: 640px) {
+            nav > div > div { padding-top: 14px !important; padding-bottom: 12px !important; }
+            .guide-logo { width: 48px; height: 48px; margin-bottom: 8px; }
+            nav h1 { margin-bottom: 12px !important; font-size: .95rem !important; }
+            main { margin-top: 34px !important; }
+            footer { padding-top: 18px !important; padding-bottom: 18px !important; }
+            footer a { padding: 13px 38px !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32">
+
+    <!-- Header Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-stone-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex flex-col items-center py-6">
+                <div class="guide-logo"><img src="Vixen.png" alt="Vixen Dare"></div>
+                <h1 class="text-xl font-light tracking-[0.4em] text-[#c5a059] uppercase mb-6">The Vixen Dare</h1>
+                <div class="flex space-x-4 md:space-x-8 text-[10px] uppercase tracking-[0.15em] font-bold overflow-x-auto w-full justify-start md:justify-center no-scrollbar px-4 pb-2">
+                    <button onclick="switchTab('vision')" id="tab-vision" class="tab-btn pb-2 tab-active whitespace-nowrap">The Vision</button>
+                    <button onclick="switchTab('terms')" id="tab-terms" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">The Terms</button>
+                    <button onclick="switchTab('levels')" id="tab-levels" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">The Levels</button>
+                    <button onclick="switchTab('safety')" id="tab-safety" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">Safety</button>
+                    <button onclick="switchTab('rules')" id="tab-rules" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">The Ground Rules</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-6 mt-12">
+        
+        <!-- SECTION: VISIONEN -->
+        <section id="content-vision" class="tab-content block space-y-12">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-serif italic text-stone-800">Your Journey Together</h2>
+                <p class="text-muted text-sm max-w-xl mx-auto leading-relaxed text-center">
+                    Welcome to The Vixen Dare. This guide helps you explore your dynamic together, one step at a time.
+                </p>
+            </div>
+
+            <div class="nude-card p-8 md:p-12 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10 text-5xl italic font-serif pointer-events-none">"</div>
+                <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold mb-6 text-center md:text-left">Foreword</h3>
+                <div class="space-y-4 text-stone-700 text-sm md:text-base leading-relaxed">
+                    <p>The Vixen / Hotwife Dare isn’t for everyone. It’s for couples who want to play with boundaries and mix desire, risk, and forbidden fantasies.</p>
+                    <p>The cards take you deeper into this world one challenge at a time, from subtle flirting to vulnerable moments when you give up control entirely.</p>
+                    <p class="text-stone-900 font-medium italic">The point is to explore, take a chance, and do it <strong>together</strong>. It’s your journey. Enjoy each card.</p>
+                </div>
+            </div>
+
+            <div class="space-y-8 py-4">
+                <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold text-center">Introduction</h3>
+                <div class="space-y-6 text-sm text-stone-600 leading-relaxed">
+                    <p>This isn’t a game you play just to pass the time. It’s designed to build intensity gradually, helping you develop a dynamic and a lifestyle that can take years to grow into.</p>
+                    <p>The framework gives you direction without rushing things. Every couple moves at a different pace. Some get to the highest levels in a few months. Others take years, and some find a level they enjoy and stay there.</p>
+                </div>
+            </div>
+
+            <div class="relative border-l-2 border-stone-100 ml-4 pl-10 space-y-16 py-8">
+                <h3 class="absolute -top-10 left-0 uppercase tracking-[0.3em] text-stone-400 text-[10px] font-bold text-center w-full md:text-left">How the Journey Builds</h3>
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <h4 class="font-bold text-base text-stone-800 uppercase tracking-tighter">The Foundation (Levels 1–2)</h4>
+                    <p class="text-xs text-muted mt-2 leading-relaxed">Start with subtle signals and give yourselves room to get curious. This stage is playful, with a hint of what might come next.</p>
+                </div>
+                <div class="relative">
+                    <div class="timeline-dot bg-stone-200"></div>
+                    <h4 class="font-bold text-base text-stone-800 uppercase tracking-tighter">Building the Dynamic (Levels 3–4)</h4>
+                    <p class="text-xs text-muted mt-2 leading-relaxed">Things get more intense. You explore your boundaries, and your roles become clearer. This is where your dynamic starts to take shape. The stakes go up, and your choices carry more weight.</p>
+                </div>
+                <div class="relative">
+                    <div class="timeline-dot bg-stone-200"></div>
+                    <h4 class="font-bold text-base text-stone-800 uppercase tracking-tighter text-[#c5a059]">The Lifestyle (Level 5)</h4>
+                    <p class="text-xs text-muted mt-2 leading-relaxed">This is where the game stops holding back. Full scenarios come into play, and fantasies become something you act on together. The earlier levels help you reach this point on your own terms.</p>
+                </div>
+            </div>
+            
+            <div class="p-8 bg-stone-50 rounded-2xl text-center text-xs italic text-stone-500">
+                Draw new cards when you both feel ready for the next step. The cards give you direction, but what you do with them is what matters.
+            </div>
+
+            <div class="nude-card p-8 rounded-2xl space-y-3">
+                <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold">Choose Tonight’s Setting</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">Every time you open the game, choose where you are under <strong>“Where are you tonight?”</strong> You can be out on the town, at a bar or pub, at a nightclub, at a private party, at home with guests, or at a swingers club. Tap a level button to draw up to five random cards that fit your setting.</p>
+                <p class="text-sm text-stone-600 leading-relaxed">Tap again to replace your active cards with a new random draw. A card can come up again later, when the timing might be better.</p>
+            </div>
+        </section>
+
+        <!-- SECTION: BEGREPPEN -->
+        <section id="content-terms" class="tab-content hidden space-y-10">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-serif italic text-stone-800">Who Is She?</h2>
+                <p class="text-muted text-sm max-w-lg mx-auto leading-relaxed text-center">Here’s what sets the roles apart and how each dynamic can feel different.</p>
+                <div class="flex justify-center space-x-2 mt-6">
+                    <button onclick="switchSubTab('vixen')" id="subnav-vixen" class="subnav-btn px-4 py-1.5 rounded-full text-[10px] uppercase font-black tracking-widest border border-stone-200 subtab-active"><img class="subnav-icon" src="assets/concepts/vixen-fox.png" alt="">Vixen</button>
+                    <button onclick="switchSubTab('hotwife')" id="subnav-hotwife" class="subnav-btn px-4 py-1.5 rounded-full text-[10px] uppercase font-black tracking-widest border border-stone-200 text-stone-400"><img class="subnav-icon" src="assets/concepts/hotwife-stiletto.png" alt="">Hotwife</button>
+                    <button onclick="switchSubTab('analys')" id="subnav-analys" class="subnav-btn px-4 py-1.5 rounded-full text-[10px] uppercase font-black tracking-widest border border-stone-200 text-stone-400"><img class="subnav-icon" src="assets/concepts/hotwife-balance.png" alt="">Analysis</button>
+                </div>
+            </div>
+
+            <!-- Sub-Section: VIXEN -->
+            <div id="subcontent-vixen" class="sub-tab-content block space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="nude-card p-8 rounded-3xl space-y-4 border-t-4 border-t-[#c5a059]">
+                        <h3 class="text-lg font-bold uppercase tracking-tighter text-stone-800">Stag & Vixen</h3>
+                        <p class="text-xs text-stone-600 font-bold uppercase tracking-tighter">The Basics:</p>
+                        <ul class="concept-structure-list text-[11px] space-y-3 text-stone-500">
+                            <li><span class="concept-icon-shell"><img class="concept-icon" src="assets/concepts/vixen-fox.png" alt="Vixen – female fox"></span><span>In this dynamic, she (the Vixen) has sex with other men.</span></li>
+                            <li><span class="concept-icon-shell"><img class="concept-icon" src="assets/concepts/stag-deer.png" alt="Stag – red deer"></span><span>He (the Stag) knows about it, takes pride in it, and is often there.</span></li>
+                            <li><span class="concept-icon-shell"><img class="concept-icon" src="assets/concepts/pride-spark.png" alt="Pride and desire"></span><span>The focus is on others desiring her and on him “showing her off.”</span></li>
+                        </ul>
+                    </div>
+                    <div class="nude-card p-8 rounded-3xl space-y-4">
+                        <h3 class="text-lg font-bold uppercase tracking-tighter text-stone-800">What Sets It Apart</h3>
+                        <p class="text-xs text-stone-600 font-bold uppercase tracking-tighter">Key points:</p>
+                        <ul class="text-[11px] space-y-3 text-stone-500 font-medium">
+                            <li>• He isn’t humiliated or submissive.</li>
+                            <li>• The Stag is secure, confident, and often actively involved.</li>
+                            <li>• The dynamic is often exhibitionist and inclusive.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-10 bg-stone-50 rounded-[3rem] space-y-4 text-center">
+                    <h4 class="font-serif italic text-xl">Central Theme: Pride</h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">The Stag is proud of his partner and turned on by other people wanting her. He may watch, join in, or be with other women at the same time. It’s open and playful, and they both want to be there. Think <strong>power couple</strong> rather than humiliation fantasy.</p>
+                </div>
+            </div>
+
+            <!-- Sub-Section: HOTWIFE -->
+            <div id="subcontent-hotwife" class="sub-tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="nude-card p-8 rounded-3xl space-y-4 border-t-4 border-t-stone-300">
+                        <h3 class="text-lg font-bold uppercase tracking-tighter text-stone-800">Classic Hotwife</h3>
+                        <p class="text-xs text-stone-600 font-bold uppercase tracking-tighter">The Basics:</p>
+                        <ul class="concept-structure-list text-[11px] space-y-3 text-stone-500">
+                            <li><span class="concept-icon-shell"><img class="concept-icon" src="assets/concepts/hotwife-stiletto.png" alt="Hotwife – gold shoe"></span><span>She has sex with other men, and that turns him on.</span></li>
+                            <li><span class="concept-icon-shell"><img class="concept-icon" src="assets/concepts/hotwife-balance.png" alt="Uneven balance"></span><span>The two roles are often less evenly matched.</span></li>
+                            <li><span class="concept-icon-shell"><img class="concept-icon" src="assets/concepts/hotwife-observer.png" alt="Partner in the know – eye and ring"></span><span>He may not have sex with other people himself.</span></li>
+                        </ul>
+                    </div>
+                    <div class="nude-card p-8 rounded-3xl space-y-4">
+                        <h3 class="text-lg font-bold uppercase tracking-tighter text-stone-800">Variations</h3>
+                        <p class="text-xs text-stone-600 font-bold uppercase tracking-tighter">This may involve:</p>
+                        <ul class="text-[11px] space-y-3 text-stone-500">
+                            <li>• Elements of cuckolding, with a shift in power.</li>
+                            <li>• Exhibitionism or an open relationship.</li>
+                            <li>• Her pleasure is the main focus.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-10 bg-white border border-stone-100 rounded-[3rem] text-center space-y-4">
+                    <h4 class="font-serif italic text-xl">How the Community Uses the Terms</h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">Many people now use hotwife and vixen interchangeably, but the terms have meant different things. With Hotwife, she’s the one who plays, while he watches or is happy for her to do so. Stag/Vixen suggests a more equal balance of power, with both partners often taking an active role.</p>
+                </div>
+            </div>
+
+            <!-- Sub-Section: ANALYSEN -->
+            <div id="subcontent-analys" class="sub-tab-content hidden space-y-12">
+                <div class="chart-container">
+                    <canvas id="termChart"></canvas>
+                </div>
+                <div class="overflow-x-auto shadow-sm rounded-2xl">
+                    <table class="w-full text-[10px] text-left border-collapse bg-white">
+                        <thead>
+                            <tr class="bg-stone-50 uppercase font-black text-stone-400">
+                                <th class="p-4 border-b">Aspect</th>
+                                <th class="p-4 border-b text-[#c5a059]">Stag & Vixen</th>
+                                <th class="p-4 border-b">Hotwife</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-stone-600">
+                            <tr class="border-b border-stone-50">
+                                <td class="p-4 font-bold uppercase">His Role</td>
+                                <td class="p-4 font-medium">Active, proud, confident</td>
+                                <td class="p-4">Often passive or secondary</td>
+                            </tr>
+                            <tr class="border-b border-stone-50">
+                                <td class="p-4 font-bold uppercase">Balance of Power</td>
+                                <td class="p-4 font-medium">Equal, with both taking an active role</td>
+                                <td class="p-4">Can be uneven</td>
+                            </tr>
+                            <tr class="border-b border-stone-50">
+                                <td class="p-4 font-bold uppercase">Exhibitionism</td>
+                                <td class="p-4 font-medium">Often central</td>
+                                <td class="p-4">Sometimes</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold uppercase">Tone</td>
+                                <td class="p-4 font-medium">Lifestyle / Playful sexuality</td>
+                                <td class="p-4">Can be a kink or fetish</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-6 nude-card rounded-2xl">
+                    <h5 class="text-[10px] font-black uppercase mb-2 flex items-center">📌 A Useful Distinction</h5>
+                    <p class="text-[11px] text-stone-600 leading-relaxed">Many swingers use these terms interchangeably today. Stag & Vixen specifically signals that the man isn’t submissive. Cuckold refers to a separate dynamic with a different power structure.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: NIVÅERNA -->
+        <section id="content-levels" class="tab-content hidden space-y-8">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-serif italic text-stone-800">Inside the Levels</h2>
+                <p class="text-muted text-sm px-8 leading-relaxed">Select a level to see how risk, exposure, and intensity change as you move up.</p>
+            </div>
+
+            <div class="levels-chart-panel">
+                <div class="chart-container py-4">
+                    <canvas id="levelChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 px-2">
+                <button onclick="updateLevelChart(0)" class="lvl-btn nude-card p-4 rounded-2xl text-left border-l-4 border-l-[#c5a059] bg-stone-50">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] uppercase font-black text-[#c5a059]">Level 1</span>
+                        <div class="lvl-status text-[8px] font-black uppercase text-[#c5a059]">Active</div>
+                    </div>
+                    <h4 class="font-bold text-sm text-stone-800 mb-1">Flirt</h4>
+                    <p class="text-[10px] text-stone-500 italic leading-relaxed">Playful glances, first introductions, and showing interest in another man while her partner is nearby.</p>
+                </button>
+                <button onclick="updateLevelChart(1)" class="lvl-btn nude-card p-4 rounded-2xl text-left border-l-4 border-l-transparent">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] uppercase font-black text-stone-400">Level 2</span>
+                        <div class="lvl-status text-[8px] font-black uppercase text-stone-400">Profile</div>
+                    </div>
+                    <h4 class="font-bold text-sm text-stone-800 mb-1">Tease</h4>
+                    <p class="text-[10px] text-stone-500 italic leading-relaxed">More obvious flirting, teasing invitations, and physical contact that take her past the first round of flirtation.</p>
+                </button>
+                <button onclick="updateLevelChart(2)" class="lvl-btn nude-card p-4 rounded-2xl text-left border-l-4 border-l-transparent">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] uppercase font-black text-stone-400">Level 3</span>
+                        <div class="lvl-status text-[8px] font-black uppercase text-stone-400">Profile</div>
+                    </div>
+                    <h4 class="font-bold text-sm text-stone-800 mb-1">Temptation</h4>
+                    <p class="text-[10px] text-stone-500 italic leading-relaxed">Kissing, intimate touches, and bolder moves. The man she’s chosen now gets physically involved.</p>
+                </button>
+                <button onclick="updateLevelChart(3)" class="lvl-btn nude-card p-4 rounded-2xl text-left border-l-4 border-l-transparent">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] uppercase font-black text-stone-400">Level 4</span>
+                        <div class="lvl-status text-[8px] font-black uppercase text-stone-400">Profile</div>
+                    </div>
+                    <h4 class="font-bold text-sm text-stone-800 mb-1">Risk</h4>
+                    <p class="text-[10px] text-stone-500 italic leading-relaxed">Overt sexual acts, oral sex, and hands under clothes. The flirting has become sexual contact.</p>
+                </button>
+                <button onclick="updateLevelChart(4)" class="lvl-btn nude-card p-4 rounded-2xl text-left border-l-4 border-l-transparent">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] uppercase font-black text-stone-400">Level 5</span>
+                        <div class="lvl-status text-[8px] font-black uppercase text-stone-400">Profile</div>
+                    </div>
+                    <h4 class="font-bold text-sm text-red-900 font-black">No Limits</h4>
+                    <p class="text-[10px] text-stone-500 italic leading-relaxed">The full Vixen/Hotwife fantasy: gangbangs, DP/DVP, and marathon nights. You plan, arrange, and carry out the most intense challenges together.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: SÄKERHET -->
+        <section id="content-safety" class="tab-content hidden space-y-8">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-serif italic text-stone-800">Privacy & Control</h2>
+                <p class="text-muted text-sm leading-relaxed px-4 text-center">Here’s how to protect your progress and install the game for a better experience.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-100 space-y-6">
+                <div class="flex items-center space-x-4 text-[#c5a059]">
+                    <div class="w-10 h-10 bg-[#fdfcfb] rounded-full flex items-center justify-center border border-stone-100 shadow-inner text-xl">🔒</div>
+                    <h3 class="font-bold uppercase tracking-[0.2em] text-xs">Keeping Your Progress Private</h3>
+                </div>
+                <p class="text-sm text-stone-600 leading-relaxed text-left">Without cloud backup, your progress is stored locally in your browser. If you enable cloud backup in The Vault, only your progress and card IDs are sent to your private backup. You can restore them on another device using the same email address. You can also keep your own copies as a Vixen Key and a backup file.</p>
+                
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-2xl space-y-3">
+                    <h4 class="text-red-900 font-black uppercase text-[10px] tracking-widest">⚠️ IMPORTANT: A Snapshot in Time</h4>
+                    <p class="text-red-800 text-[11px] font-bold leading-relaxed">
+                        A Vixen Key is a <strong>snapshot of your history</strong>. It doesn’t update automatically. For ongoing backups, you can choose an automatic backup file in The Vault instead.
+                    </p>
+                </div>
+            </div>
+
+            <!-- INSTALLATION GUIDE -->
+            <div class="nude-card p-8 rounded-3xl space-y-6">
+                <h3 class="font-bold uppercase tracking-[0.2em] text-xs flex items-center text-stone-800">
+                    <span class="mr-3 text-lg">📱</span> Install the App
+                </h3>
+                <p class="text-xs text-stone-600 leading-relaxed">Add the game to your home screen to open it without the browser’s address bar:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="p-5 bg-white/50 rounded-2xl border border-stone-200">
+                        <h4 class="text-[10px] font-black uppercase mb-2">iPhone (iOS)</h4>
+                        <p class="text-[11px] text-stone-500">Tap Share (the square with an arrow), then choose <strong>“Add to Home Screen”</strong>.</p>
+                    </div>
+                    <div class="p-5 bg-white/50 rounded-2xl border border-stone-200">
+                        <h4 class="text-[10px] font-black uppercase mb-2">Android</h4>
+                        <p class="text-[11px] text-stone-500">Tap the three dots to open the menu, then choose <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="backup-help" class="nude-card p-8 rounded-3xl space-y-4">
+                <h3 class="font-bold uppercase tracking-[0.2em] text-xs flex items-center text-stone-800">Saving and Backing Up Your Progress</h3>
+                <p class="backup-help-copy">The game automatically saves your progress in the browser you’re using. There’s no save button to press after finishing a challenge. If you enable <strong>Cloud Backup</strong> in The Vault, changes are also uploaded automatically when you’re online. Otherwise, make your own <strong>backup</strong> so you can restore your progress after switching devices or clearing site data.</p>
+                <div class="space-y-2">
+                    <button onclick="toggleDetail('key-how')" class="backup-help-button" aria-expanded="false" aria-controls="key-how">
+                        <span>How Do I Make a Backup?</span>
+                        <span class="text-[#c5a059] group-hover:translate-x-1 transition-transform">→</span>
+                    </button>
+                    <div id="key-how" class="backup-help-copy hidden px-4 py-4 space-y-4 border-l-2 border-stone-200 ml-2">
+                        <h4>Cloud Backup: Easiest Across Devices</h4>
+                        <p>Tap <strong>Enable cloud backup</strong> in The Vault and enter your email address. Open the sign-in link in the email you receive. From then on, new changes are backed up automatically. On a new device, use the same email address and open the link in the new email. If you’re offline, changes stay on the device until you reconnect.</p>
+                        <p>You can turn off cloud backup on a device without deleting its local progress. <strong>Delete cloud backup</strong> removes the cloud copy and its previous versions, but not the progress stored locally on the device.</p>
+                        <h4>Vixen Key: A Copy You Keep Yourself</h4>
+                        <p>1. Open <strong>The Vault</strong> at the bottom of the game and tap <strong>Create backup key</strong>.<br>2. Tap <strong>Copy key</strong>.<br>3. Paste the entire code somewhere safe, such as a saved note or password manager.</p>
+                        <p>The key captures your progress at the time you create it. It doesn’t update automatically, so create and save a new one after a night of play. Viewing or copying the code isn’t enough. Save it somewhere you can find it again.</p>
+                        <h4>Backup File: Also Works in Firefox</h4>
+                        <p>Tap <strong>Download backup file</strong> in The Vault to save a JSON file with all your progress on your device. Firefox and other browsers can use this backup without any extra setup. Download a new file after a night of play and keep the latest copy.</p>
+                        <h4>Automatic Backup File: Chrome and Edge on Desktop</h4>
+                        <p>1. Select <strong>Automatic backup file</strong> in The Vault.<br>2. Choose a folder and save <strong>vixen-dare-backup.json</strong>.<br>3. Check the confirmation below the button. The game then updates that same file as your progress changes.</p>
+                        <p>This feature works primarily in Chrome and Edge on desktop. Firefox can’t update a previously selected file automatically, so use <strong>Download backup file</strong> instead. If the status tells you to select the file again, reselect it to keep saving to it. Opening the game doesn’t automatically restore data from the file.</p>
+                        <h4>Restore a Saved Copy</h4>
+                        <p><strong>Using a Vixen Key:</strong> Copy the entire saved code, paste it into the key field in The Vault, and tap <strong>Restore data</strong>.</p>
+                        <p><strong>Using a backup file:</strong> Tap <strong>Restore from backup file</strong> and select your saved JSON file. Use this button to load an old backup. <strong>Automatic backup file</strong> writes your current progress to the file instead.</p>
+                        <p>Restoring replaces the progress on this device with the saved copy, so choose your latest backup. If cloud backup is on, the game saves the restored data as a new cloud version instead of silently discarding the previous one.</p>
+                    </div>
+
+                    <button onclick="toggleDetail('key-where')" class="backup-help-button" aria-expanded="false" aria-controls="key-where">
+                        <span>Where Should I Keep My Key?</span>
+                        <span class="text-[#c5a059] group-hover:translate-x-1 transition-transform">→</span>
+                    </button>
+                    <div id="key-where" class="backup-help-copy hidden px-4 py-4 border-l-2 border-stone-200 ml-2">
+                        <ul class="space-y-4">
+                            <li><strong>A saved note:</strong> Paste the entire key and name the note Vixen Dare Backup, ideally with the date.</li>
+                            <li><strong>A password manager:</strong> Save the key as a secure note.</li>
+                            <li>Choose a place you can access from another device. A copy stored only on this device won’t come with you when you switch. Anyone who has the key can restore your history, so keep it private.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: RAMVERKET -->
+        <section id="content-rules" class="tab-content hidden space-y-12">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-serif italic text-stone-800">Ground Rules & Safety</h2>
+                <p class="text-muted text-sm leading-relaxed px-8 text-center text-center">Clear boundaries give you room to explore. These are the ground rules for doing it safely.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <!-- Rule 1 -->
+                <div class="flex items-start space-x-6 p-6 bg-white rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-stone-50 flex items-center justify-center font-serif italic text-xl text-[#c5a059] flex-shrink-0">01</div>
+                    <div class="space-y-1 text-left">
+                        <h5 class="text-xs font-black uppercase text-stone-800 tracking-tighter">Consent</h5>
+                        <p class="text-[11px] text-stone-500 leading-relaxed">No card overrides consent. Talk about what you’re comfortable with before you begin. Only take the next step if you both want to.</p>
+                    </div>
+                </div>
+                <!-- Rule 2 -->
+                <div class="flex items-start space-x-6 p-6 bg-white rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-stone-50 flex items-center justify-center font-serif italic text-xl text-[#c5a059] flex-shrink-0">02</div>
+                    <div class="space-y-1 text-left">
+                        <h5 class="text-xs font-black uppercase text-stone-800 tracking-tighter">Club Rules</h5>
+                        <p class="text-[11px] text-stone-500 leading-relaxed">Follow the venue’s rules. Don’t take photos or videos where they’re prohibited, such as at some swingers clubs. Always respect the dress code.</p>
+                    </div>
+                </div>
+                <!-- Rule 3 -->
+                <div class="flex items-start space-x-6 p-6 bg-white rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-stone-50 flex items-center justify-center font-serif italic text-xl text-[#c5a059] flex-shrink-0">03</div>
+                    <div class="space-y-1 text-left">
+                        <h5 class="text-xs font-black uppercase text-stone-800 tracking-tighter">Safety & the Right to Say No</h5>
+                        <p class="text-[11px] text-stone-500 leading-relaxed">Use condoms with every new sexual partner. No always means no, whether it comes from your partner or someone new. Check in with each other throughout the night.</p>
+                    </div>
+                </div>
+                <!-- Rule 4 -->
+                <div class="flex items-start space-x-6 p-6 bg-white rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-stone-50 flex items-center justify-center font-serif italic text-xl text-[#c5a059] flex-shrink-0">04</div>
+                    <div class="space-y-1 text-left">
+                        <h5 class="text-xs font-black uppercase text-stone-800 tracking-tighter">Aftercare</h5>
+                        <p class="text-[11px] text-stone-500 leading-relaxed">Give each other time to talk, get close, and recover afterward. This is especially important after the more intense levels, so you can reconnect as a couple.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-10 border-2 border-dashed border-stone-100 rounded-3xl text-center space-y-4">
+                <p class="text-[11px] text-stone-400 italic leading-relaxed text-center">“Remember: you don’t have to follow the cards to the letter. Make the challenges your own, together. It’s always your game, on your terms.”</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Master Footer -->
+    <footer class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-stone-100 py-8 px-6 z-50">
+        <div class="max-w-md mx-auto flex justify-center">
+            <a href="index.html" class="bg-[#c5a059] text-white px-16 py-4 rounded-full text-[10px] uppercase tracking-[0.3em] font-black shadow-xl shadow-gold-200 active:scale-95 transition-all">
+                Back to the Game
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Charts state
+        if (typeof Chart !== 'undefined') {
+            Chart.defaults.color = '#a99a8b';
+            Chart.defaults.borderColor = 'rgba(197, 160, 89, 0.14)';
+        }
+        let termChart = null;
+        let levelChart = null;
+
+        const levelData = [
+            [2, 1, 1, 8, 2], [4, 3, 2, 9, 4], [7, 6, 6, 5, 7], [9, 8, 8, 3, 9], [10, 10, 10, 2, 10]
+        ];
+
+        function initTermChart() {
+            if (typeof Chart === 'undefined' || termChart) return;
+            const ctx = document.getElementById('termChart').getContext('2d');
+            termChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['ACTIVITY', 'PRIDE', 'POWER COUPLE', 'EXHIBITIONISM', 'BALANCE'],
+                    datasets: [
+                        { label: 'Vixen', data: [9, 10, 10, 9, 10], backgroundColor: 'rgba(197, 160, 89, 0.2)', borderColor: '#c5a059', borderWidth: 2 },
+                        { label: 'Hotwife', data: [4, 7, 6, 6, 5], backgroundColor: 'rgba(236, 100, 105, 0.20)', borderColor: '#ec6469', borderWidth: 3, pointBackgroundColor: '#ec6469', pointBorderColor: '#ec6469' }
+                    ]
+                },
+                options: { maintainAspectRatio: false, scales: { r: { suggestedMin: 0, suggestedMax: 10, ticks: { display: false }, pointLabels: { font: { size: 9, weight: 'bold' }, color: '#bcae9f' } } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } }
+            });
+        }
+
+        function initLevelChart() {
+            if (typeof Chart === 'undefined' || levelChart) return;
+            const ctx = document.getElementById('levelChart').getContext('2d');
+            levelChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['RISK', 'EXPOSURE', 'PHYSICALITY', 'PLAYFULNESS', 'INTENSITY'],
+                    datasets: [{ label: 'Profile', data: levelData[0], backgroundColor: 'rgba(197, 160, 89, 0.25)', borderColor: '#c5a059', borderWidth: 3, tension: 0.3 }]
+                },
+                options: { maintainAspectRatio: false, scales: { r: { suggestedMin: 0, suggestedMax: 10, ticks: { display: false }, pointLabels: { font: { size: 9, weight: 'bold' } } } }, plugins: { legend: { display: false } } }
+            });
+        }
+
+        function updateLevelChart(idx) {
+            if (!levelChart) initLevelChart();
+            if (levelChart) {
+                levelChart.data.datasets[0].data = levelData[idx];
+                levelChart.update();
+            }
+            const levelsSection = document.getElementById('content-levels');
+            if (levelsSection) levelsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.lvl-btn').forEach((b, i) => {
+                const tag = b.querySelector('span');
+                const status = b.querySelector('.lvl-status');
+                if(i === idx) {
+                    b.classList.add('border-l-[#c5a059]', 'bg-stone-50');
+                    tag.classList.add('text-[#c5a059]'); tag.classList.remove('text-stone-400');
+                    status.classList.add('text-[#c5a059]'); status.classList.remove('text-stone-400');
+                    status.innerText = 'Active';
+                } else {
+                    b.classList.remove('border-l-[#c5a059]', 'bg-stone-50');
+                    tag.classList.add('text-stone-400'); tag.classList.remove('text-[#c5a059]');
+                    status.classList.add('text-stone-400'); status.classList.remove('text-[#c5a059]');
+                    status.innerText = 'Profile';
+                }
+            });
+        }
+
+        function switchTab(tabId, scrollToTop = true) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-stone-400');
+            });
+            document.getElementById('tab-' + tabId).classList.add('tab-active');
+            document.getElementById('tab-' + tabId).classList.remove('text-stone-400');
+
+            if(tabId === 'levels' && !levelChart) setTimeout(initLevelChart, 50);
+            if(tabId === 'terms' && !termChart) setTimeout(initTermChart, 50);
+            if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openBackupHelpFromLink() {
+            if (window.location.hash !== '#backup-help') return;
+            switchTab('safety', false);
+            requestAnimationFrame(() => {
+                document.getElementById('backup-help')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+
+        window.addEventListener('hashchange', openBackupHelpFromLink);
+        openBackupHelpFromLink();
+
+        function switchSubTab(subId) {
+            document.querySelectorAll('.sub-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('subcontent-' + subId).classList.remove('hidden');
+            document.querySelectorAll('.subnav-btn').forEach(btn => {
+                btn.classList.remove('subtab-active');
+                btn.classList.add('text-stone-400');
+            });
+            document.getElementById('subnav-' + subId).classList.add('subtab-active');
+            document.getElementById('subnav-' + subId).classList.remove('text-stone-400');
+            if(subId === 'analys' && !termChart) setTimeout(initTermChart, 50);
+        }
+
+        function toggleDetail(id) {
+            const detail = document.getElementById(id);
+            detail.classList.toggle('hidden');
+            const button = document.querySelector('[aria-controls="' + id + '"]');
+            if (button) button.setAttribute('aria-expanded', String(!detail.classList.contains('hidden')));
+        }
+    </script>
+<script src="guide-language.js"></script>
+</body>
+</html>

@@ -1,9 +1,16 @@
-const CACHE_NAME = 'vixen-dare-cache-v58';
+const CACHE_NAME = 'vixen-dare-cache-language-full-v1';
 const ASSETS = [
   './',
   './index.html',
   './style.css?v=50',
-  './script.js?v=56',
+  './script.js?v=59',
+  './language-dictionary.js',
+  './cards-en.js',
+  './language-pilot.js',
+  './guide-en.html',
+  './guide-language.js',
+  './vendor/tailwind-3.4.17.js',
+  './vendor/chart-4.6.3.js',
   './cloud-config.js',
   './cloud-sync.js?v=58',
   './tasks.js?v=57',

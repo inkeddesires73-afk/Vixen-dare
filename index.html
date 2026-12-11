@@ -16,6 +16,16 @@
             window.dispatchEvent(new Event('vixeninstallready'));
         });
     </script>
+<style>
+button.vixen-language-switch{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:4px;padding:4px 5px;min-height:36px;border:1px solid #8e7448;border-radius:999px;background:#1a1610;color:#d8bf8c;line-height:1.1;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:0;cursor:pointer}
+.vixen-language-switch span{display:inline-block;padding:5px 6px;border-radius:50px}
+.vixen-language-switch [data-language-option]{color:#e0c999}
+.vixen-language-switch [data-language-option][data-selected]{color:#1a140b;background:#d9b677}
+.vixen-language-switch:focus-visible{outline:2px solid #d9b677;outline-offset:3px}
+
+.top-help-actions .top-guide-btn{padding-inline:14px;letter-spacing:.7px;white-space:nowrap}
+@media(max-width:480px){.top-help-actions{gap:6px}.top-help-actions .top-guide-btn{padding:9px 10px;font-size:.66rem;letter-spacing:.25px}}
+</style>
 </head>
 <body>
 
@@ -27,8 +37,9 @@
     <p class="brand-subtitle">Privat. Medvetet. I din takt.</p>
     
     <nav class="top-help-actions" aria-label="Hjälp och installation">
-        <a href="guide.html" class="top-guide-btn">Läs Här Först</a>
+        <a href="guide.html" class="top-guide-btn" data-vixen-guide="">Läs Här Först</a>
         <button type="button" class="top-guide-btn" id="open-welcome-btn" aria-haspopup="dialog" aria-controls="welcome-modal" aria-expanded="false">Välkommen &amp; installation</button>
+        <button type="button" class="vixen-language-switch" id="vixen-lang" data-vixen-toggle aria-label="Byt till engelska" aria-pressed="false" data-no-ui-translation><span aria-hidden="true" data-language-option="sv" data-selected>SV</span><i aria-hidden="true">|</i><span aria-hidden="true" data-language-option="en">EN</span></button>
     </nav>
     
     <div id="stats">Klarade: 0 | Vilande: 0</div>
@@ -101,7 +112,7 @@
             <div class="cloud-heading"><div><h4 id="cloud-backup-title">Molnbackup</h4><p>Spara dina framsteg automatiskt och få tillbaka dem om du byter enhet. Logga in med din e-postadress.</p></div><span class="cloud-mark" aria-hidden="true">☁</span></div>
             <p class="cloud-explanation">De andra alternativen här nere skapar bara en lokal kopia på den här enheten. Försvinner eller återställs mobilen finns den kopian inte kvar. Med molnbackup sparas framstegen automatiskt och kan hämtas tillbaka på en ny enhet.</p>
             <button type="button" class="cloud-activate-link" id="cloud-activate-btn" onclick="window.VixenCloud?.openAuth()">Aktivera molnbackup <span aria-hidden="true">→</span></button>
-            <a class="cloud-help-link" href="guide.html?section=backup#backup-help">Så fungerar backup och återställning <span aria-hidden="true">→</span></a>
+            <a class="cloud-help-link" data-vixen-guide="?section=backup#backup-help" href="guide.html?section=backup#backup-help">Så fungerar backup och återställning <span aria-hidden="true">→</span></a>
             <div id="cloud-auth-form" class="cloud-auth-form" hidden>
                 <label for="cloud-email">Din e-postadress</label><input type="email" id="cloud-email" autocomplete="email" inputmode="email" placeholder="namn@exempel.se">
                 <button type="button" class="cloud-primary-action" id="cloud-send-code">Skicka inloggningslänk</button>
@@ -178,12 +189,15 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=41', { updateViaCache: 'none' }).catch(() => {});
+            navigator.serviceWorker.register('./sw.js?v=43', { updateViaCache: 'none' }).catch(() => {});
             });
         }
     </script>
+    <script src="language-dictionary.js"></script>
+    <script src="cards-en.js"></script>
+    <script src="language-pilot.js"></script>
     <script src="tasks.js?v=57"></script>
-    <script src="script.js?v=56"></script>
+    <script src="script.js?v=59"></script>
     <script src="cloud-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="cloud-sync.js?v=58"></script>
