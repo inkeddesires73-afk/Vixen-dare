@@ -634,7 +634,7 @@ window.VIXEN_CARD_EN = {
   ],
   "vix_n1_159": [
     "A man introduces himself to both of you at the club bar and says he's single.",
-    "Give him a proper introduction and hold his gaze as you exchange names. Ask how long he's been at the club tonight and take the conversation from there."
+    "Introduce yourself and hold his gaze as you exchange names. Ask how long he's been at the club tonight and take the conversation from there."
   ],
   "vix_n1_160": [
     "A man is dancing to the music, looking relaxed on the club's dance floor.",
@@ -869,7 +869,7 @@ window.VIXEN_CARD_EN = {
     "Stand beside him and ask what he's thinking of ordering. Lean against the bar close to him and let your shoulder touch his while you talk."
   ],
   "vix_n2_038": [
-    "You need to pass a man sitting on a high barstool in a narrow gap between tables.",
+    "You need to squeeze between the tables past a man sitting on a tall bar stool.",
     "As you squeeze past, put your hand on his shoulder and let your body brush lightly against his knees. Meet his gaze as you pass."
   ],
   "vix_n2_039": [
@@ -1310,7 +1310,7 @@ window.VIXEN_CARD_EN = {
   ],
   "vix_n2_148": [
     "All the other guests have gone home, and only a close male friend is still sitting at the kitchen table.",
-    "Sit on the kitchen counter in front of him and let your knee rest against his while you talk. Tell him you two always have trouble getting him out the door on time."
+    "Sit on the kitchen counter in front of him and let your knee rest against his while you talk. Tell him you and your partner always have trouble getting him out the door on time."
   ],
   "vix_n2_149": [
     "The guest is helping you fold up extra chairs or tables after dinner.",
@@ -1577,7 +1577,7 @@ window.VIXEN_CARD_EN = {
     "Sit close to the man, kiss him, and put your hand over his cock through his pants while your partner sits across from you."
   ],
   "vix_n3_035": [
-    "You’ve been flirting with a man by the pool table, and he follows you out to the quiet courtyard out back.",
+    "You’ve been flirting with a man by the pool table, and he follows you out to the quiet courtyard behind the venue.",
     "Stand behind the man, put your hand on his stomach, and slide it down over his cock through his pants. Kiss his neck while your partner watches."
   ],
   "vix_n3_036": [
@@ -2001,7 +2001,7 @@ window.VIXEN_CARD_EN = {
     "Pull the man close on the couch and kiss him. Take his hand and guide it up under your skirt to your bare thigh while your partner sits beside you."
   ],
   "vix_n3_141": [
-    "A male guest asks for the Wi-Fi, and you’re standing with him in the hallway while your partner watches from the couch.",
+    "A male guest asks for the Wi-Fi password, and you’re standing with him in the hallway while your partner watches from the couch.",
     "Type in the password, hand back the phone, and pull the man close. Kiss him and run your hand over his chest under his shirt."
   ],
   "vix_n3_142": [
@@ -2129,7 +2129,7 @@ window.VIXEN_CARD_EN = {
     "Guide the man’s hand under the edge of your robe and let him stroke your bare hip and ass. At the same time, put your hand over his cock through the fabric."
   ],
   "vix_n3_173": [
-    "You and the man you and your partner have been talking to start dancing when a slower song comes on in the lounge. Your partner stays seated with a drink and watches you.",
+    "When a slower song comes on in the lounge, you start dancing with the man you and your partner have been talking to. Your partner stays seated with a drink and watches you.",
     "Wrap yourselves around each other as you dance, and kiss the man with tongue. Let his hands slip inside the edge of your dress and onto your bare back."
   ],
   "vix_n3_174": [
@@ -2697,7 +2697,7 @@ window.VIXEN_CARD_EN = {
     "Open his pants, take his cock in your hand, and jerk him off against the washing machine while kissing his neck."
   ],
   "vix_n4_135": [
-    "After the other guests have gone home, one male guest stays in the armchair with you and your partner.",
+    "After the other guests leave, one man stays behind with you and your partner. He’s sitting in the armchair.",
     "Stand in front of him, pull down your panties, and put his face between your thighs until you decide to pull away."
   ],
   "vix_n4_136": [
@@ -2765,7 +2765,7 @@ window.VIXEN_CARD_EN = {
     "Kneel in front of the man, open his pants, and take his cock in your mouth. Suck him with deep strokes while meeting your partner's gaze."
   ],
   "vix_n4_152": [
-    "You've arranged to meet a man at the bar that you were messaging earlier that evening. He asks you to follow him to a corner.",
+    "You’ve been messaging a man this evening and have arranged to meet him at the bar. He asks you to follow him to a corner.",
     "Follow the man to the secluded corner, pull down your panties, and lean back against the wall. Let him kneel in front of you and lick your pussy while your partner watches from a short distance away."
   ],
   "vix_n4_153": [
@@ -3041,7 +3041,7 @@ window.VIXEN_CARD_EN = {
     "Suck one man at the edge of the bed while the other touches you under your skirt. Then bend over the bed and let the second man fuck you while your partner watches."
   ],
   "vix_n5_041": [
-    "The man you've been messaging meets you at the bar. You go into a restroom that locks with him while your partner waits outside. You start recording on your phone.",
+    "The man you've been messaging meets you at the bar. You and the man go into a restroom with a lock, while your partner waits outside. You start recording on your phone.",
     "Put one leg up on the toilet lid and let him fuck you standing up until he comes inside you while the camera rolls."
   ],
   "vix_n5_042": [
@@ -3089,7 +3089,7 @@ window.VIXEN_CARD_EN = {
     "Bend over the bed and let one man fuck you from behind. Take the other man's cock in your mouth while your partner watches from the armchair."
   ],
   "vix_n5_053": [
-    "The man you've been messaging comes to the pub. You go into a restroom that locks with him while your partner waits outside. Your phone films from the sink.",
+    "The man you've been messaging comes to the pub. You and the man go into a restroom with a lock, while your partner waits outside. Your phone films from the sink.",
     "Sit on the sink and let him fuck you. When he's close, keep going in front of the camera until he comes over you."
   ],
   "vix_n5_054": [
@@ -3102,7 +3102,7 @@ window.VIXEN_CARD_EN = {
   ],
   "vix_n5_056": [
     "The man you met at the pub comes out to the car with you for a while. Your partner sits in the front seat.",
-    "Straddle him in the back seat and ride him until he's close. Get off and let him shoot his load over your breasts while your partner watches from the front seat."
+    "Straddle the man in the back seat and ride him until he's close. Get off and let him shoot his load over your breasts while your partner watches from the front seat."
   ],
   "vix_n5_057": [
     "After the pub, you head to a private after-party. A man you met at the pub is waiting in an empty bedroom, and your partner goes in with you.",
@@ -3154,7 +3154,7 @@ window.VIXEN_CARD_EN = {
   ],
   "vix_n5_069": [
     "After the club, you head to a friend's place for an after-party. A man you met at the club goes into the bedroom with you.",
-    "Lie on the bed and let him fuck you while the party carries on on the other side of the door. Your partner sits at the edge of the bed and watches."
+    "Lie on the bed and let him fuck you while the party continues on the other side of the door. Your partner sits at the edge of the bed and watches."
   ],
   "vix_n5_070": [
     "During your night at the club, you go out to the car for a while with a man you met there. The car is in a secluded part of the parking lot.",
@@ -3309,7 +3309,7 @@ window.VIXEN_CARD_EN = {
     "Lie on the bed, spread your legs, and let him fuck you deep while your partner sits near the head of the bed and watches."
   ],
   "vix_n5_108": [
-    "A man you met at the party is standing behind you in the guest room while the party carries on on the other side of the door.",
+    "A man you met at the party is standing behind you in the guest room while the party continues on the other side of the door.",
     "Bend over the bed and let him lick you from behind. Hold your partner's gaze as the man stands up and fucks you in the ass."
   ],
   "vix_n5_109": [
@@ -3349,7 +3349,7 @@ window.VIXEN_CARD_EN = {
     "Lie on your back and let him fuck you with deep thrusts while your partner sits close by and watches."
   ],
   "vix_n5_118": [
-    "Two men have come into the guest room with you while the party carries on on the other side of the door.",
+    "Two men have come into the guest room with you while the party continues on the other side of the door.",
     "Lie between the men and let one lick you while the other kisses your breasts. Then pull the man between your legs up and let him fuck you while your partner sits at the edge of the bed."
   ],
   "vix_n5_119": [

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Vixen Dare - Master Guidance</title>
+    <title>The Vixen Dare Guide</title>
     <script src="vendor/tailwind-3.4.17.js"></script>
     <script src="vendor/chart-4.6.3.js"></script>
     <!-- Chosen Palette: Nude Harmony - Varma neutrala toner (#FDFCFB), sandfärgade ytor och dämpade guldaccenter (#C5A059) för en diskret och lyxig känsla. -->
@@ -241,6 +241,22 @@
             footer a { padding: 13px 38px !important; }
         }
     </style>
+<style>
+main.guide-page{margin-top:32px}
+#content-vision>.guide-foreword,#content-vision>.guide-intro{margin-top:16px}
+#content-vision>.guide-foreword{padding-block:27px}
+#content-vision>.guide-intro{padding-top:2px}
+#content-vision .guide-intro-body{margin-top:10px}
+.guide-read-more{display:inline-block;margin-top:.7rem;color:#dbbd81;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:.8rem}
+#guide-introduction{scroll-margin-top:24px}
+@media(max-width:640px){main.guide-page{margin-top:18px}#content-vision>.guide-foreword,#content-vision>.guide-intro{margin-top:12px}#content-vision>.guide-foreword{padding:18px 24px}#content-vision>.guide-foreword h3{margin-bottom:14px}}
+</style>
+<style>
+@media(max-width:767px){
+ nav .guide-primary-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:3px;overflow:visible;padding:0 0 5px}
+ nav .guide-primary-tabs>.tab-btn{margin:0!important;min-width:0;min-height:44px;padding:3px 1px!important;white-space:normal;line-height:1.2;font-size:9px;letter-spacing:.035em;text-align:center;overflow-wrap:normal}
+}
+</style>
 </head>
 <body class="min-h-screen pb-32">
 
@@ -250,18 +266,18 @@
             <div class="flex flex-col items-center py-6">
                 <div class="guide-logo"><img src="Vixen.png" alt="Vixen Dare"></div>
                 <h1 class="text-xl font-light tracking-[0.4em] text-[#c5a059] uppercase mb-6">The Vixen Dare</h1>
-                <div class="flex space-x-4 md:space-x-8 text-[10px] uppercase tracking-[0.15em] font-bold overflow-x-auto w-full justify-start md:justify-center no-scrollbar px-4 pb-2">
+                <div class="guide-primary-tabs flex space-x-4 md:space-x-8 text-[10px] uppercase tracking-[0.15em] font-bold overflow-x-auto w-full justify-start md:justify-center no-scrollbar px-4 pb-2">
                     <button onclick="switchTab('vision')" id="tab-vision" class="tab-btn pb-2 tab-active whitespace-nowrap">The Vision</button>
                     <button onclick="switchTab('terms')" id="tab-terms" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">The Terms</button>
                     <button onclick="switchTab('levels')" id="tab-levels" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">The Levels</button>
                     <button onclick="switchTab('safety')" id="tab-safety" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">Safety</button>
-                    <button onclick="switchTab('rules')" id="tab-rules" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">The Ground Rules</button>
+                    <button onclick="switchTab('rules')" id="tab-rules" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">Ground Rules</button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="max-w-3xl mx-auto px-6 mt-12">
+    <main class="guide-page max-w-3xl mx-auto px-6 mt-12">
         
         <!-- SECTION: VISIONEN -->
         <section id="content-vision" class="tab-content block space-y-12">
@@ -272,7 +288,7 @@
                 </p>
             </div>
 
-            <div class="nude-card p-8 md:p-12 rounded-3xl relative overflow-hidden">
+            <div class="guide-foreword nude-card p-8 md:p-12 rounded-3xl relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-4 opacity-10 text-5xl italic font-serif pointer-events-none">"</div>
                 <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold mb-6 text-center md:text-left">Foreword</h3>
                 <div class="space-y-4 text-stone-700 text-sm md:text-base leading-relaxed">
@@ -280,11 +296,12 @@
                     <p>The cards take you deeper into this world one challenge at a time, from subtle flirting to vulnerable moments when you give up control entirely.</p>
                     <p class="text-stone-900 font-medium italic">The point is to explore, take a chance, and do it <strong>together</strong>. It’s your journey. Enjoy each card.</p>
                 </div>
+                <a class="guide-read-more" href="#guide-introduction">Keep reading <span aria-hidden="true">↓</span></a>
             </div>
 
-            <div class="space-y-8 py-4">
-                <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold text-center">Introduction</h3>
-                <div class="space-y-6 text-sm text-stone-600 leading-relaxed">
+            <div class="guide-intro space-y-8 py-4">
+                <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold text-center" id="guide-introduction" tabindex="-1">Introduction</h3>
+                <div class="guide-intro-body space-y-6 text-sm text-stone-600 leading-relaxed">
                     <p>This isn’t a game you play just to pass the time. It’s designed to build intensity gradually, helping you develop a dynamic and a lifestyle that can take years to grow into.</p>
                     <p>The framework gives you direction without rushing things. Every couple moves at a different pace. Some get to the highest levels in a few months. Others take years, and some find a level they enjoy and stay there.</p>
                 </div>
@@ -316,7 +333,7 @@
             <div class="nude-card p-8 rounded-2xl space-y-3">
                 <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold">Choose Tonight’s Setting</h3>
                 <p class="text-sm text-stone-600 leading-relaxed">Every time you open the game, choose where you are under <strong>“Where are you tonight?”</strong> You can be out on the town, at a bar or pub, at a nightclub, at a private party, at home with guests, or at a swingers club. Tap a level button to draw up to five random cards that fit your setting.</p>
-                <p class="text-sm text-stone-600 leading-relaxed">Tap again to replace your active cards with a new random draw. A card can come up again later, when the timing might be better.</p>
+                <p class="text-sm text-stone-600 leading-relaxed">Tap a level button again to replace your active cards with a new random draw. A card can come up again later, when the timing might be better.</p>
             </div>
         </section>
 
@@ -378,7 +395,7 @@
                         <ul class="text-[11px] space-y-3 text-stone-500">
                             <li>• Elements of cuckolding, with a shift in power.</li>
                             <li>• Exhibitionism or an open relationship.</li>
-                            <li>• Her pleasure is the main focus.</li>
+                            <li>• A focus on her pleasure.</li>
                         </ul>
                     </div>
                 </div>
@@ -502,7 +519,7 @@
                     <div class="w-10 h-10 bg-[#fdfcfb] rounded-full flex items-center justify-center border border-stone-100 shadow-inner text-xl">🔒</div>
                     <h3 class="font-bold uppercase tracking-[0.2em] text-xs">Keeping Your Progress Private</h3>
                 </div>
-                <p class="text-sm text-stone-600 leading-relaxed text-left">Without cloud backup, your progress is stored locally in your browser. If you enable cloud backup in The Vault, only your progress and card IDs are sent to your private backup. You can restore them on another device using the same email address. You can also keep your own copies as a Vixen Key and a backup file.</p>
+                <p class="text-sm text-stone-600 leading-relaxed text-left">Without cloud backup, your progress is stored locally in your browser. If you enable cloud backup in The Vault, the game backs up your progress, including your completed-card history and any reflections you’ve saved. Sign in with the same email address to restore your progress on another device. You can also keep your own copies as a Vixen Key and a backup file.</p>
                 
                 <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-2xl space-y-3">
                     <h4 class="text-red-900 font-black uppercase text-[10px] tracking-widest">⚠️ IMPORTANT: A Snapshot in Time</h4>
@@ -564,7 +581,7 @@
                         <ul class="space-y-4">
                             <li><strong>A saved note:</strong> Paste the entire key and name the note Vixen Dare Backup, ideally with the date.</li>
                             <li><strong>A password manager:</strong> Save the key as a secure note.</li>
-                            <li>Choose a place you can access from another device. A copy stored only on this device won’t come with you when you switch. Anyone who has the key can restore your history, so keep it private.</li>
+                            <li>Choose a place you can access from another device. If you switch devices, a copy stored only here won’t be available on the new device. Anyone who has the key can restore your history, so keep it private.</li>
                         </ul>
                     </div>
                 </div>

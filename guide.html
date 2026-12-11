@@ -241,6 +241,22 @@
             footer a { padding: 13px 38px !important; }
         }
     </style>
+<style>
+main.guide-page{margin-top:32px}
+#content-vision>.guide-foreword,#content-vision>.guide-intro{margin-top:16px}
+#content-vision>.guide-foreword{padding-block:27px}
+#content-vision>.guide-intro{padding-top:2px}
+#content-vision .guide-intro-body{margin-top:10px}
+.guide-read-more{display:inline-block;margin-top:.7rem;color:#dbbd81;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:.8rem}
+#guide-introduction{scroll-margin-top:24px}
+@media(max-width:640px){main.guide-page{margin-top:18px}#content-vision>.guide-foreword,#content-vision>.guide-intro{margin-top:12px}#content-vision>.guide-foreword{padding:18px 24px}#content-vision>.guide-foreword h3{margin-bottom:14px}}
+</style>
+<style>
+@media(max-width:767px){
+ nav .guide-primary-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:3px;overflow:visible;padding:0 0 5px}
+ nav .guide-primary-tabs>.tab-btn{margin:0!important;min-width:0;min-height:44px;padding:3px 1px!important;white-space:normal;line-height:1.2;font-size:9px;letter-spacing:.035em;text-align:center;overflow-wrap:normal}
+}
+</style>
 </head>
 <body class="min-h-screen pb-32">
 
@@ -250,7 +266,7 @@
             <div class="flex flex-col items-center py-6">
                 <div class="guide-logo"><img src="Vixen.png" alt="Vixen Dare"></div>
                 <h1 class="text-xl font-light tracking-[0.4em] text-[#c5a059] uppercase mb-6">The Vixen Dare</h1>
-                <div class="flex space-x-4 md:space-x-8 text-[10px] uppercase tracking-[0.15em] font-bold overflow-x-auto w-full justify-start md:justify-center no-scrollbar px-4 pb-2">
+                <div class="guide-primary-tabs flex space-x-4 md:space-x-8 text-[10px] uppercase tracking-[0.15em] font-bold overflow-x-auto w-full justify-start md:justify-center no-scrollbar px-4 pb-2">
                     <button onclick="switchTab('vision')" id="tab-vision" class="tab-btn pb-2 tab-active whitespace-nowrap">Visionen</button>
                     <button onclick="switchTab('terms')" id="tab-terms" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">Begreppen</button>
                     <button onclick="switchTab('levels')" id="tab-levels" class="tab-btn pb-2 text-stone-400 whitespace-nowrap">Nivåerna</button>
@@ -261,7 +277,7 @@
         </div>
     </nav>
 
-    <main class="max-w-3xl mx-auto px-6 mt-12">
+    <main class="guide-page max-w-3xl mx-auto px-6 mt-12">
         
         <!-- SECTION: VISIONEN -->
         <section id="content-vision" class="tab-content block space-y-12">
@@ -272,7 +288,7 @@
                 </p>
             </div>
 
-            <div class="nude-card p-8 md:p-12 rounded-3xl relative overflow-hidden">
+            <div class="guide-foreword nude-card p-8 md:p-12 rounded-3xl relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-4 opacity-10 text-5xl italic font-serif pointer-events-none">"</div>
                 <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold mb-6 text-center md:text-left">Förord</h3>
                 <div class="space-y-4 text-stone-700 text-sm md:text-base leading-relaxed">
@@ -280,11 +296,12 @@
                     <p>Korten är till för att försöka hjälpa till med vägledande steg för steg utmaningar djupare in i denna värld, från flirtiga antydningar till utlämnande stunder där kontrollen helt lämnas över.</p>
                     <p class="text-stone-900 font-medium italic">Allt handlar om att utforska, att våga, och att göra det <strong>tillsammans</strong>. Det här är er resa, njut av varje kort.</p>
                 </div>
+                <a class="guide-read-more" href="#guide-introduction">Läs vidare <span aria-hidden="true">↓</span></a>
             </div>
 
-            <div class="space-y-8 py-4">
-                <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold text-center">Introduktion</h3>
-                <div class="space-y-6 text-sm text-stone-600 leading-relaxed">
+            <div class="guide-intro space-y-8 py-4">
+                <h3 class="text-[#c5a059] uppercase tracking-widest text-xs font-bold text-center" id="guide-introduction" tabindex="-1">Introduktion</h3>
+                <div class="guide-intro-body space-y-6 text-sm text-stone-600 leading-relaxed">
                     <p>Detta verktyg är inte skapat för slumpmässig underhållning; det är ett instrument för en medveten eskalering. Syftet är att metodiskt bygga upp en dynamik och livsstil som under normala omständigheter kan ta år att etablera.</p>
                     <p>Genom att följa ramverket låter ni dynamiken mogna fram organiskt men med en tydlig riktning. Det är en resa där det är bäst att skynda långsamt, eftersom progressionen är djupt personlig. Vissa når de högsta nivåerna på några månader, medan det för andra tar år – eller så landar man på en nivå där man trivs och stannar där.</p>
                 </div>
@@ -502,7 +519,7 @@
                     <div class="w-10 h-10 bg-[#fdfcfb] rounded-full flex items-center justify-center border border-stone-100 shadow-inner text-xl">🔒</div>
                     <h3 class="font-bold uppercase tracking-[0.2em] text-xs">Total Diskretion</h3>
                 </div>
-                <p class="text-sm text-stone-600 leading-relaxed text-left">Utan molnbackup lagras dina framsteg lokalt i webbläsaren. Om du aktiverar molnbackup i The Vault skickas bara dina framsteg och kort-ID:n till din privata backup, så att samma mejladress kan återställa dem på en ny enhet. Du kan även behålla Vixen Key och backupfil som egna kopior.</p>
+                <p class="text-sm text-stone-600 leading-relaxed text-left">Utan molnbackup lagras dina framsteg lokalt i webbläsaren. Om du aktiverar molnbackup i The Vault sparas dina framsteg i molnet, inklusive historiken över avklarade kort och eventuella reflektioner du har sparat. Logga in med samma mejladress för att återställa framstegen på en ny enhet. Du kan även behålla Vixen Key och backupfil som egna kopior.</p>
                 
                 <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-2xl space-y-3">
                     <h4 class="text-red-900 font-black uppercase text-[10px] tracking-widest">⚠️ VIKTIGT: En statisk ögonblicksbild</h4>
