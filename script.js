@@ -699,11 +699,46 @@ function escapeHtml(value) {
     }[character]));
 }
 
+const WELCOME_VISITED_KEY = 'vixen_visited_before';
+
+function openWelcomeModal() {
+    const modal = document.getElementById('welcome-modal');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    document.getElementById('open-welcome-btn')?.setAttribute('aria-expanded', 'true');
+    updateWelcomeInstallButton();
+    document.getElementById('close-welcome-btn')?.focus({ preventScroll: true });
+}
+
 function closeWelcomeModal() {
     const modal = document.getElementById('welcome-modal');
     if (modal) modal.style.display = 'none';
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    try { localStorage.setItem(WELCOME_VISITED_KEY, '1'); } catch { /* Spelet fungerar även utan sparad välkomststatus. */ }
+    const opener = document.getElementById('open-welcome-btn');
+    opener?.setAttribute('aria-expanded', 'false');
+    opener?.focus({ preventScroll: true });
 }
+
+document.getElementById('open-welcome-btn')?.addEventListener('click', openWelcomeModal);
+document.getElementById('welcome-modal')?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        closeWelcomeModal();
+        return;
+    }
+    if (event.key !== 'Tab') return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll('button:not(:disabled)'))
+        .filter(button => button.getClientRects().length > 0);
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
+});
 
 window.addEventListener('load', function() {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -727,6 +762,7 @@ window.addEventListener('load', function() {
             renderLists();
         }
     });
-    const modal = document.getElementById('welcome-modal');
-    if (modal) modal.style.display = 'flex';
+    let welcomeSeen = false;
+    try { welcomeSeen = Boolean(localStorage.getItem(WELCOME_VISITED_KEY)); } catch {}
+    if (!welcomeSeen) openWelcomeModal();
 });

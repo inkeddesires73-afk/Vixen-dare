@@ -133,6 +133,23 @@ h1 {
     margin: 15px 0 25px 0;
 }
 
+.top-help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-help-actions button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .top-help-actions .top-guide-btn { padding: 10px 14px; letter-spacing: 1px; }
+}
+
 .top-guide-btn {
     display: inline-block;
     padding: 12px 30px;

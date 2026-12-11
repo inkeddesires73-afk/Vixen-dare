@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>The Vixen Dare</title>
-    <link rel="stylesheet" href="style.css?v=49">
+    <link rel="stylesheet" href="style.css?v=50">
 	<link rel="manifest" href="manifest.webmanifest?v=33">
 	<script>
         // Chrome kan erbjuda installation mycket tidigt under sidladdningen.
@@ -26,7 +26,10 @@
     <h1>THE VIXEN / HOTWIFE DARE</h1>
     <p class="brand-subtitle">Privat. Medvetet. I din takt.</p>
     
-    <a href="guide.html" class="top-guide-btn">Läs Här Först</a>
+    <nav class="top-help-actions" aria-label="Hjälp och installation">
+        <a href="guide.html" class="top-guide-btn">Läs Här Först</a>
+        <button type="button" class="top-guide-btn" id="open-welcome-btn" aria-haspopup="dialog" aria-controls="welcome-modal" aria-expanded="false">Välkommen &amp; installation</button>
+    </nav>
     
     <div id="stats">Klarade: 0 | Vilande: 0</div>
 </header>
@@ -169,18 +172,18 @@
             </div>
         </div>
 
-        <button onclick="closeWelcomeModal()" class="start-btn">ÖPPNA VIXEN DARE <i aria-hidden="true">→</i></button>
+        <button type="button" id="close-welcome-btn" onclick="closeWelcomeModal()" class="start-btn">ÖPPNA VIXEN DARE <i aria-hidden="true">→</i></button>
     </div>
 </div>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=38', { updateViaCache: 'none' }).catch(() => {});
+            navigator.serviceWorker.register('./sw.js?v=39', { updateViaCache: 'none' }).catch(() => {});
             });
         }
     </script>
     <script src="tasks.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=56"></script>
     <script src="cloud-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="cloud-sync.js"></script>
