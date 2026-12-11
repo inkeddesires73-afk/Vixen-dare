@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vixen-dare-cache-language-full-v2';
+const CACHE_NAME = 'vixen-dare-cache-language-full-v3';
 const ASSETS = [
   './',
   './index.html',
