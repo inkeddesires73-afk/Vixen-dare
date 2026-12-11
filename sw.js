@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vixen-dare-cache-v56';
+const CACHE_NAME = 'vixen-dare-cache-v57';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const ASSETS = [
   './script.js?v=56',
   './cloud-config.js',
   './cloud-sync.js',
-  './tasks.js',
+  './tasks.js?v=57',
   './manifest.webmanifest?v=33',
   './guide.html',
   './Vixen.png',

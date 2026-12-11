@@ -96,7 +96,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "Ni letar vin på Systembolaget och en man står försjunken i en specifik hylla.",
+    "context": "Ni letar vin på Systembolaget och en man står och tittar koncentrerat på flaskorna på en av hyllorna.",
     "text": "Din partner stannar lite bakom. Fråga mannen om flaskan han tittar på är något han kan rekommendera och låt samtalet gå vidare därifrån."
   },
   {
@@ -123,7 +123,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "Ni korsar ett torg och hamnar i exakt samma gångtakt som en ensam, bredaxlad man.",
+    "context": "Ni korsar ett torg och märker att ni går i precis samma takt som en ensam, bredaxlad man.",
     "text": "När ni märker att ni går i samma takt, titta på mannen och kommentera det med ett skratt. Fråga vart han är på väg."
   },
   {
@@ -169,7 +169,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Ni sitter på ett torg och äter glass eller jordgubbar i solen. En man på uteserveringen bredvid har sökt din blick flera gånger.",
-    "text": "Fånga mannens blick från uteserveringen och håll kvar den medan du tar en sked. Le mot honom innan du vänder dig tillbaka mot din partner."
+    "text": "Fånga mannens blick från uteserveringen och håll kvar den medan du smakar på det du äter. Le mot honom innan du vänder dig tillbaka mot din partner."
   },
   {
     "id": "vix_n1_020",
@@ -249,8 +249,8 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "Ni väntar vid bagageutlämningen eller garderoben och en man lyfter ner sin väska.",
-    "text": "Fråga mannen om han är på väg bort eller precis har kommit. Låt samtalet fortsätta medan ni väntar på bagaget eller garderoben."
+    "context": "Ni väntar vid bagageutlämningen eller garderoben och en man får tag på sin väska.",
+    "text": "Fråga mannen om han är på väg bort eller precis har kommit. Låt samtalet fortsätta medan ni väntar på att få era saker."
   },
   {
     "id": "vix_n1_029",
@@ -268,7 +268,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Ni står vid en övergångsbro i kvällsljuset och en man står lutad mot räcket och ser ut över trafiken.",
-    "text": "Ställ dig vid räcket i närheten och kommentera utsikten. När mannen svarar, vänd dig mot honom och håll kvar samtalet en stund."
+    "text": "Ställ dig vid räcket i närheten och kommentera utsikten. När mannen svarar, vänd dig mot honom och fortsätt prata en stund."
   },
   {
     "id": "vix_n1_031",
@@ -285,8 +285,8 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Ni står vid ett ståbord när en man i närheten fångar din blick över sorlet.",
-    "text": "När din partner kliver åt sidan, ta över samtalet. Fråga mannen vad han brukar beställa här och stanna kvar vid baren med honom en stund."
+    "context": "Ni står vid ett ståbord när en man i närheten möter din blick mitt i sorlet.",
+    "text": "När din partner kliver åt sidan, börja prata med mannen. Fråga mannen vad han brukar beställa här och stanna kvar vid baren med honom en stund."
   },
   {
     "id": "vix_n1_033",
@@ -303,7 +303,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Bartendern blandar en spektakulär cocktail med eld eller rök precis framför er och en man bredvid.",
+    "context": "En man står bredvid er när bartendern blandar en spektakulär cocktail med eld eller rök.",
     "text": "Möt mannens blick när bartendern ställer fram drinken och lyft ditt glas i en liten skål mot honom."
   },
   {
@@ -313,7 +313,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Ni sitter vid ett barbord och mannen vid bordet intill har beställt en ovanlig ölsort på fat.",
-    "text": "Fråga mannen vad han dricker och om det är något du borde prova nästa gång. Fortsätt prata över bordsgränsen."
+    "text": "Fråga mannen vad han dricker och om det är något du borde prova nästa gång. Fortsätt prata med honom från ditt bord."
   },
   {
     "id": "vix_n1_036",
@@ -321,7 +321,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Pubens darttavla är igång och mannen på banan bredvid sätter ett riktigt bra kast.",
+    "context": "På puben spelar en man dart vid tavlan bredvid er och sätter ett riktigt bra kast.",
     "text": "När mannen sätter ett bra kast, ge honom en tydlig applåd och säg: \"Snyggt kast.\" Fråga sedan hur länge han spelat."
   },
   {
@@ -348,7 +348,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Det spelas en riktigt bra rocklåt i pubens högtalare och en man vid baren diggar med i takten.",
+    "context": "Det spelas en riktigt bra rocklåt i pubens högtalare och en man vid baren gungar i takt med musiken.",
     "text": "Ställ dig bredvid mannen när du beställer och säg att låten är riktigt bra. Fråga om han gillar resten av musiken här också."
   },
   {
@@ -421,7 +421,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Du tappar ett glasunderlägg på golvet så att det glider in under mannens barstol.",
-    "text": "Plocka upp glasunderlägget och möt mannens blick när du reser dig. Säg \"den där hamnade visst på fel ställe\" och stanna kvar i blicken."
+    "text": "Plocka upp glasunderlägget och möt mannens blick när du reser dig. Säg: \"Den där hamnade visst på fel ställe.\" Håll sedan kvar ögonkontakten."
   },
   {
     "id": "vix_n1_048",
@@ -429,7 +429,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "En man passerar ert bord och bär på en ovanligt god, kryddig herrparfym.",
+    "context": "En man passerar ert bord och doftar av en ovanligt god, kryddig parfym.",
     "text": "Fånga mannens uppmärksamhet och fråga vilken parfym han använder. Säg att den doftar riktigt bra och låt samtalet fortsätta om han svarar."
   },
   {
@@ -519,7 +519,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "En man ger dig en öppen komplimang för ditt skratt när han passerar bordet.",
+    "context": "En man ger dig en direkt komplimang för ditt skratt när han passerar bordet.",
     "text": "Tacka för komplimangen och säg att du uppskattade den. Möt hans blick och fråga vad han heter innan han går vidare."
   },
   {
@@ -636,7 +636,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man gör ett oväntat och skickligt dancemove mitt i cirkeln på golvet.",
+    "context": "En man gör ett oväntat och skickligt danssteg mitt i cirkeln på golvet.",
     "text": "När mannen är klar, fånga hans blick och ge honom tummen upp. Om han kommer närmare, säg att det faktiskt var imponerande."
   },
   {
@@ -646,7 +646,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Ni står vid VIP-räcket eller trappavsatsen med utsikt över dansgolvet bredvid en man.",
-    "text": "Luta dig mot räcket och fråga mannen vad han tycker om stället. Håll kvar samtalet medan ni ser ut över dansgolvet."
+    "text": "Luta dig mot räcket och fråga mannen vad han tycker om stället. Fortsätt prata medan ni ser ut över dansgolvet."
   },
   {
     "id": "vix_n1_073",
@@ -735,7 +735,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man på klubben bär en slående armtatuering som glänser i ljuset.",
+    "context": "En man på klubben har en tatuering på armen som fångar din blick i ljuset.",
     "text": "Fråga mannen om tatueringen och vad den betyder. Lyssna på svaret i stället för att bara ge en snabb komplimang."
   },
   {
@@ -763,7 +763,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Musiken är så öronbedövande hög att man måste luta sig helt nära för att göra sig hörd.",
-    "text": "Luta dig nära nog för att han ska höra och fråga om han också tycker musiken är löjligt hög. Möt hans blick när du backar undan."
+    "text": "Luta dig närmare så att han hör och fråga om han också tycker musiken är löjligt hög. Möt hans blick när du backar undan."
   },
   {
     "id": "vix_n1_086",
@@ -798,7 +798,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Basen tystnar oväntat precis innan dropet och lokalen blir knäpptyst. En man bredvid dig möter din blick i pausen.",
+    "context": "Basen tystnar oväntat precis innan droppet och lokalen blir knäpptyst. En man bredvid dig möter din blick i pausen.",
     "text": "När musiken tystnar, möt mannens blick och le. Sök hans blick igen när basen kommer tillbaka."
   },
   {
@@ -1087,7 +1087,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Under er hemmafest står en manlig gäst ensam vid köksön medan du och din partner har resten av gästerna i vardagsrummet.",
-    "text": "Din partner håller igång gästerna i vardagsrummet. Gå fram till mannen vid köksön, fyll på hans glas och fråga hur han känner de andra."
+    "text": "Din partner fortsätter prata med gästerna i vardagsrummet. Gå fram till mannen vid köksön, fyll på hans glas och fråga hur han känner de andra."
   },
   {
     "id": "vix_n1_122",
@@ -1113,7 +1113,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "at_home"
     ],
-    "context": "Du visar en manlig gäst var badrummet ligger i er lägenhet.",
+    "context": "En manlig gäst frågar dig var badrummet ligger i er lägenhet.",
     "text": "Visa mannen var badrummet ligger. När ni kommer fram, stanna och fråga om han hittat något han gillar med kvällen hittills innan du går tillbaka."
   },
   {
@@ -1321,7 +1321,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Du och en manlig gäst sitter bredvid varandra i soffan och delar en skål snacks medan de andra pratar.",
-    "text": "Fråga mannen vilken bit han alltid plockar först ur skålen och reta honom lite för svaret. Låt samtalet fortsätta mellan er medan de andra pratar vidare."
+    "text": "Fråga mannen vilken bit han alltid plockar först ur skålen och reta honom lite för svaret. Fortsätt prata med honom."
   },
   {
     "id": "vix_n1_148",
@@ -1410,7 +1410,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "Ni kikar in i ett lekrum eller showroom där det pågår aktivitet bakom glas intill en annan man som också tittar.",
+    "context": "Ni kikar in i ett lekrum eller showroom där det pågår aktivitet bakom glas. En man står bredvid er och tittar också.",
     "text": "Fråga mannen vad han tycker om det som händer i rummet. Säg vad du själv tänker och låt samtalet bli mer personligt."
   },
   {
@@ -1455,7 +1455,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "Du och din partner står vid klubbens bar när en man ger dig en öppen komplimang för din klänning.",
+    "context": "Du och din partner står vid klubbens bar när en man ger dig en direkt komplimang för din klänning.",
     "text": "Tacka mannen för komplimangen och säg att du uppskattar att han sa det. Presentera honom för din partner om ni inte redan gjort det."
   },
   {
@@ -1608,7 +1608,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "En man vid buffébordet rekommenderar en specifik fruktsallad eller chokladbit.",
+    "context": "En man vid buffébordet tipsar om fruktsalladen eller en bit choklad.",
     "text": "Prova det mannen rekommenderar och säg vad du tycker. Fråga vad han själv brukar välja här och fortsätt prata vid buffén."
   },
   {
@@ -1626,7 +1626,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "Ni kliver in i en trång rulltrappa där en man står steget framför dig.",
+    "context": "Ni kliver på en rulltrappa där det är trångt och en man står ett steg framför dig.",
     "text": "När ni kommer upp, vänd dig mot mannen och säg något om trängseln. Låt din underarm ligga lätt mot hans när ni går av rulltrappan."
   },
   {
@@ -1645,7 +1645,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Ni sitter på en trång uteservering och mannen bredvid har sträckt ut benen.",
-    "text": "Möt mannens blick och börja prata över bordsgränsen. Låt ditt knä vila mot hans under bordet när samtalet väl är igång."
+    "text": "Möt mannens blick och börja prata med honom från ditt bord. Låt ditt knä vila mot hans under bordet när samtalet väl är igång."
   },
   {
     "id": "vix_n2_004",
@@ -1933,7 +1933,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Ljudvolymen är hög på puben och du ska beställa bredvid en stilig man.",
-    "text": "Lägg handen på mannens axel för att få hans uppmärksamhet och luta dig nära hans öra. Fråga vad han rekommenderar och låt handen ligga kvar medan han svarar."
+    "text": "Lägg handen på mannens axel för att få hans uppmärksamhet och luta dig mot hans öra. Fråga vad han rekommenderar och låt handen ligga kvar medan han svarar."
   },
   {
     "id": "vix_n2_036",
@@ -1942,7 +1942,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Du bär ett armband med ett pilligt lås. Din partner ger upp försöket att få upp det medan en man bredvid vid baren ser på.",
-    "text": "Be mannen hjälpa dig med armbandet. Sträck fram handleden och låt honom arbeta med låset medan du står nära och håller hans blick."
+    "text": "Be mannen hjälpa dig med armbandet. Sträck fram handleden och låt honom arbeta med låset medan du står nära och håller kvar ögonkontakten."
   },
   {
     "id": "vix_n2_037",
@@ -1968,8 +1968,8 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Pubens darttavla eller biljardbord är igång och mannen på banan intill gör ett fantastiskt kast.",
-    "text": "Gratulera mannen till kastet och ge honom en spontan kram. När ni släpper, ge honom en kort kyss på munnen och fråga om han tänker fortsätta spela."
+    "context": "På puben spelar en man dart eller biljard. Du ser honom sätta ett svårt kast eller en svår stöt.",
+    "text": "Säg att det var snyggt spelat och ge honom en spontan kram. När ni släpper, ge honom en kort kyss på munnen och fråga om han tänker fortsätta spela."
   },
   {
     "id": "vix_n2_040",
@@ -2050,7 +2050,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Pubens högtalare spelar en sensuell klassiker med tung bas och en man bredvid dig börjar sjunga med.",
-    "text": "Möt mannens blick när låten kommer igång och sjung med mot honom. Lägg handen på hans underarm när ni skrattar åt samma textrad."
+    "text": "Sjung med när låten kommer igång och möt mannens blick. Lägg handen på hans underarm när ni skrattar åt samma textrad."
   },
   {
     "id": "vix_n2_049",
@@ -2140,7 +2140,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Du bär ett doftande läppglans och lutar dig mot mannen vid bardisken.",
-    "text": "Luta dig nära mannen och fråga vad han tycker om doften på ditt läppglans. Stanna kvar nära när han svarar."
+    "text": "Luta dig närmare mannen och fråga vad han tycker om doften på ditt läppglans. Stanna nära honom när han svarar."
   },
   {
     "id": "vix_n2_059",
@@ -2176,7 +2176,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Det är trängsel framför klubbens bar och folkmassan trycker dig bakåt mot en stilig man.",
-    "text": "Låt trängseln föra dig bakåt mot mannen och stanna kvar nära honom. Vänd dig om, lägg handen på hans bröst och skämta om att han åtminstone är stabil att luta sig mot."
+    "text": "Låt trängseln föra dig bakåt mot mannen och stanna nära honom. Vänd dig om, lägg handen på hans bröst och skämta om att han åtminstone är stabil att luta sig mot."
   },
   {
     "id": "vix_n2_063",
@@ -2211,8 +2211,8 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Klubbens rökmaskin fyller dansgolvet med tät dimma. En man du dansat nära står bara ett steg bort när ni nästan försvinner ur sikte för varandra.",
-    "text": "Hitta mannens hand i dimman och fläta ihop fingrarna. Dansa nära tills ljuset kommer tillbaka och möt hans blick innan du släpper."
+    "context": "Klubbens rökmaskin fyller dansgolvet med tät dimma. En man du dansat nära står bara ett steg bort fast ni knappt ser varandra.",
+    "text": "Hitta mannens hand i dimman och fläta ihop fingrarna. Dansa nära tills ljuset kommer tillbaka och möt hans blick innan du släpper hans hand."
   },
   {
     "id": "vix_n2_067",
@@ -2293,7 +2293,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Ute på klubbens innergård eller terrass huttrar mannen i den kyliga nattluften.",
-    "text": "Ställ dig nära mannen under jackan och låt axlarna ligga mot varandra. Säg att ni får dela på värmen tills någon av er går in."
+    "text": "Ställ dig nära mannen och dela värmen under hans jacka och låt axlarna ligga mot varandra. Säg att ni kan stå så tills någon av er går in."
   },
   {
     "id": "vix_n2_076",
@@ -2320,7 +2320,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "En man dansar intensivt med blicken låst vid dig från andra sidan en pelare.",
-    "text": "Gå fram till mannen och låt händerna glida från hans underarmar upp till axlarna medan ni dansar. Luta dig nära hans öra och säg att han rör sig bra."
+    "text": "Gå fram till mannen och låt händerna glida från hans underarmar upp till axlarna medan ni dansar. Luta dig mot hans öra och säg att han rör sig bra."
   },
   {
     "id": "vix_n2_079",
@@ -2356,7 +2356,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Ni står vid klubbens vattenstation och mannen böjer sig fram för att fylla sitt glas samtidigt.",
-    "text": "När ni nästan krockar vid vattnet, låt kinden snudda hans och stanna kvar nära när ni båda skrattar åt trängseln."
+    "text": "När ni nästan krockar vid vattnet, låt kinden snudda hans och stanna nära honom när ni båda skrattar åt trängseln."
   },
   {
     "id": "vix_n2_083",
@@ -2374,7 +2374,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Det spelas en långsam house-låt och ljuset tonas ner. En man du lagt märke till står nära dig på dansgolvet.",
-    "text": "Gå fram bakom mannen och lägg händerna på hans höfter medan ni dansar. Låt kroppen följa hans rytm tätt i mörkret."
+    "text": "Ställ dig bakom mannen och lägg händerna på hans höfter medan ni dansar. Dansa tätt intill honom och följ hans rytm i mörkret."
   },
   {
     "id": "vix_n2_085",
@@ -2418,7 +2418,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Musiken tystnar plötsligt precis innan dropet. En man bredvid dig möter din blick i den oväntade tystnaden.",
+    "context": "Musiken tystnar plötsligt precis innan droppet. En man bredvid dig möter din blick i den oväntade tystnaden.",
     "text": "När musiken tystnar, ställ dig nära mannen och möt hans blick. När basen kommer tillbaka, lägg handen på hans bröst och fortsätt dansa."
   },
   {
@@ -2454,7 +2454,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "En man på festen har tagit av sig sin stickade tröja och sitter i bara t-shirt i en fåtölj.",
+    "context": "En man på festen har tagit av sig sin stickade tröja och har bara en T-shirt på överkroppen och sitter i en fåtölj.",
     "text": "Ställ dig bakom mannen och fråga om han vill ha lite nackmassage. Lägg händerna på hans axlar och knåda en stund medan ni pratar."
   },
   {
@@ -2463,7 +2463,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "Det bjuds på vin och mannen försöker öppna en trög vinflaska med en korkskruv.",
+    "context": "Det bjuds på vin och mannen försöker öppna en vinflaska, men korken sitter hårt.",
     "text": "Ställ dig bredvid mannen och lägg händerna över hans på korkskruven. Hjälp till att dra medan era armar ligger tätt mot varandra."
   },
   {
@@ -2491,7 +2491,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "Mannen visar upp ett roligt videoklipp på sin mobiltelefon.",
-    "text": "Luta dig nära för att se skärmen och låt bröstet nudda mannens överarm. Håll lätt om hans handled medan ni tittar på klippet."
+    "text": "Luta dig närmare så att du ser skärmen och låt bröstet nudda mannens överarm. Håll lätt om hans handled medan ni tittar på klippet."
   },
   {
     "id": "vix_n2_098",
@@ -2572,7 +2572,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "Mannen erbjuder sig att hämta mer is eller dryck från kylen åt dig.",
-    "text": "Följ med mannen till köket och lägg handen på hans arm när han räcker över isen eller drycken. Tacka och stanna kvar nära en stund."
+    "text": "Följ med mannen till köket och lägg handen på hans arm när han räcker över isen eller drycken. Tacka och stanna nära honom en stund."
   },
   {
     "id": "vix_n2_107",
@@ -2634,7 +2634,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "Mannen hjälper till att duka av tallrikar och vinglas till köket.",
+    "context": "Mannen hjälper till att bära tallrikar och vinglas till köket.",
     "text": "Ta emot tallrikarna och låt handen stanna mot mannens när han räcker över dem. Tacka honom och möt hans blick."
   },
   {
@@ -2644,7 +2644,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "En spontan armbrytningstävling drar igång på köksbordet och mannen utmanar sällskapet.",
-    "text": "Ställ dig bakom mannen under armbrytningen och lägg händerna på hans axlar. Ge honom en kort massage och luta dig nära för att heja."
+    "text": "Ställ dig bakom mannen under armbrytningen och lägg händerna på hans axlar. Ge honom en kort massage och luta dig närmare när du hejar på honom."
   },
   {
     "id": "vix_n2_115",
@@ -2724,7 +2724,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "at_home"
     ],
-    "context": "Du serverar välkomstdrinkar från en bricka till era gäster. En manlig gäst väntar sist på sitt glas och håller din blick.",
+    "context": "Du serverar välkomstdrinkar från en bricka till era gäster. En manlig gäst väntar sist på sitt glas och håller kvar ögonkontakten.",
     "text": "När du räcker mannen glaset, låt handen omsluta hans en kort stund. Möt hans blick innan du släpper."
   },
   {
@@ -2778,7 +2778,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "at_home"
     ],
-    "context": "Mannen hjälper dig att duka av tallrikarna till köket medan de andra sitter kvar.",
+    "context": "Mannen hjälper dig att bära tallrikarna till köket medan de andra sitter kvar.",
     "text": "Ta emot tallriken vid diskbänken och låt handen dröja mot mannens. Säg att du börjar vänja dig vid att ha honom till hjälp."
   },
   {
@@ -2914,7 +2914,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Du serverar dessert till sällskapet och en manlig gäst sitter närmast när du kommer med skålen.",
-    "text": "Mata mannen med en sked dessert och håll hans blick när han tar den. Le när du drar tillbaka skeden."
+    "text": "Ge mannen en sked av desserten och håll kvar ögonkontakten när han tar den. Le när du drar tillbaka skeden."
   },
   {
     "id": "vix_n2_145",
@@ -2940,7 +2940,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "at_home"
     ],
-    "context": "Gästen ska ta på sig skorna i er hall för att lämna middagen.",
+    "context": "Gästen tar på sig skorna i er hall för att gå hem efter middagen.",
     "text": "Hjälp mannen med kappan och låt händerna glida över hans axlar när du rättar till den. Möt hans blick på nära håll när du tackar för kvällen."
   },
   {
@@ -3013,7 +3013,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "I klubbens lounge spelas suggestiv house och ett par rör sig till musiken intill en ensam man.",
-    "text": "Dansa framför mannen och låt händerna följa dina egna höfter och lår medan du håller hans blick. Gå sedan närmare och låt axeln nudda hans."
+    "text": "Dansa framför mannen och låt händerna följa dina egna höfter och lår medan du håller kvar ögonkontakten. Gå sedan närmare och låt axeln nudda hans."
   },
   {
     "id": "vix_n2_156",
@@ -3184,7 +3184,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "Ni står tillsammans med en man vid ingången till klubbens mörkerrum, där skuggor och rörelser anas i dunklet.",
-    "text": "Lägg händerna på mannens bröst över skjortan och fråga vad han själv tycker om mörkerrummet. Stanna kvar nära när han svarar."
+    "text": "Lägg händerna på mannens bröst över skjortan och fråga vad han själv tycker om mörkerrummet. Stanna nära honom när han svarar."
   },
   {
     "id": "vix_n2_175",
@@ -3192,7 +3192,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "En man på klubben står nära och håller din blick lite längre än de andra medan din partner står bredvid.",
+    "context": "En man på klubben står nära och håller kvar ögonkontakten lite längre än de andra medan din partner står bredvid.",
     "text": "Möt mannens blick, låt din blick gå ner över hans kropp och upp igen. Ta ett steg närmare och lägg handen mot hans bröst över skjortan."
   },
   {
@@ -3211,7 +3211,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "En man hjälper dig att knäppa ett spänne på dina högklackade skor vid garderoben.",
-    "text": "Sätt foten på mannens knä medan han hjälper dig med skon. Luta dig nära hans axel och tacka honom med ett leende när han är klar."
+    "text": "Sätt foten på mannens knä medan han hjälper dig med skon. Luta dig mot honom och tacka med ett leende när han är klar."
   },
   {
     "id": "vix_n2_178",
@@ -3229,7 +3229,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "En man i baren erbjuder sig att bjuda er båda på en flaska bubbel.",
-    "text": "Skåla med mannen, ta hans hand och tacka för bubblet. Låt honom sitta kvar med er och håll kvar den fysiska kontakten i samtalet."
+    "text": "Skåla med mannen, ta hans hand och tacka för bubblet. Låt honom sitta kvar med er och håll kvar hans hand medan ni pratar."
   },
   {
     "id": "vix_n2_180",
@@ -3265,7 +3265,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Efter bion fortsätter ni prata med en man ni fått kontakt med. Ni stannar vid bilen i ett lugnt hörn av parkeringshuset.",
-    "text": "Sätt dig på kanten av baksätet med mannen framför dig. Lägg handen över hans kuk utanpå byxorna och smek honom medan du håller hans blick."
+    "text": "Sätt dig på kanten av baksätet med mannen framför dig. Lägg handen över hans kuk utanpå byxorna och smek honom medan du håller kvar ögonkontakten."
   },
   {
     "id": "vix_n3_004",
@@ -3490,7 +3490,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Ni får kontakt med en man i en passage på väg hem och fortsätter prata en stund. Ni går tillsammans mot bilen.",
-    "text": "Stanna vid den öppna bildörren, kyss mannen och ta hans hand mot ditt bröst över kläderna. Låt honom känna dig innan ni skiljs åt."
+    "text": "Stanna vid den öppna bildörren, kyss mannen och för hans hand mot ditt bröst över kläderna. Låt honom känna dig innan ni skiljs åt."
   },
   {
     "id": "vix_n3_029",
@@ -3661,7 +3661,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Ni sitter vid ett långbord med en man som du pratat nära med under kvällen.",
-    "text": "Ta hans hand under bordet och för den upp på ditt lår under kjolen. Låt honom känna huden ovanför knät medan du håller din partners blick."
+    "text": "Ta hans hand under bordet och för den upp på ditt lår under kjolen. Låt honom känna huden ovanför knät medan du håller kvar ögonkontakten med din partner."
   },
   {
     "id": "vix_n3_048",
@@ -3670,7 +3670,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Det är trångt vid baren och du står tätt mot en man som du redan flirtat med. Din partner står på andra sidan om dig och följer vad som händer.",
-    "text": "Luta dig mot honom, kyss honom nära örat och för handen över hans mage ner mot byxlinningen. Stanna där en stund."
+    "text": "Luta dig mot mannen, kyss honom nära örat och för handen över hans mage ner mot byxlinningen. Stanna där en stund."
   },
   {
     "id": "vix_n3_049",
@@ -3750,7 +3750,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Du och en man ni pratat med böjer er ner samtidigt efter hans tändare i ett lugnt hörn.",
+    "context": "Du och mannen som du och din partner redan har pratat med böjer er samtidigt ner för att plocka upp hans tändare i ett lugnt hörn.",
     "text": "När ni reser er, stanna nära, lägg handen på hans lår och kyss honom. För handen upp över hans kuk genom byxorna innan du släpper."
   },
   {
@@ -3831,8 +3831,8 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Ni står tätt med en man i rökmaskinens dimma efter att ha dansat tillsammans.",
-    "text": "Fläta fingrarna med mannen, dra honom intill dig och kyss honom i mörkret. Låt hans händer glida över din rumpa över kläderna."
+    "context": "Du står tätt intill en man i rökmaskinens dimma efter att ha dansat tillsammans.",
+    "text": "Fläta ihop dina fingrar med hans, dra honom intill dig och kyss honom i mörkret. Låt hans händer glida över rumpan utanpå kläderna."
   },
   {
     "id": "vix_n3_067",
@@ -3913,7 +3913,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "En man du flirtat med tappar sin biljett på golvet och ni böjer er ner samtidigt.",
-    "text": "När ni reser er efter biljetten, dra mannen intill dig och kyss honom. För handen över hans rumpa genom byxorna innan du släpper."
+    "text": "När ni reser er efter att ha plockat upp biljetten, dra mannen intill dig och kyss honom. För handen över hans rumpa genom byxorna innan du släpper."
   },
   {
     "id": "vix_n3_076",
@@ -3967,7 +3967,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "En man du flirtat med håller din jacka åt dig vid sidan av dansgolvet. Din partner står en bit bort vid baren och ser er.",
-    "text": "Ta tillbaka jackan, dra sedan mannen intill dig i handleden och kyss honom. För handen över hans bröst under den öppna jackan."
+    "text": "Ta tillbaka jackan, ta sedan mannen om handleden och dra honom intill dig och kyss honom. För handen över hans bröst under den öppna jackan."
   },
   {
     "id": "vix_n3_082",
@@ -3975,7 +3975,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Ni står vid vattenstationen med en man du dansat med. Du har precis fyllt ett glas vatten och ni blir kvar nära varandra.",
+    "context": "Ni står vid vattenstationen med en man du dansat med. Du har precis fyllt ett glas vatten och ni stannar nära varandra.",
     "text": "Ställ ner glaset, lägg handen på hans bröst och kyss honom. Låt fingrarna glida ner över magen till byxlinningen."
   },
   {
@@ -3993,7 +3993,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Ni lämnar den högljudda delen av klubben med en man ni pratat med och går mot den lugnare garderobskorridoren.",
+    "context": "Ni lämnar den högljudda delen av klubben med en man ni pratat med och går mot den lugnare korridoren utanför garderoben.",
     "text": "Ställ mannen mot väggen, kyss honom och lägg handen över hans kuk genom byxorna. Smek honom en stund medan din partner står nära."
   },
   {
@@ -4003,7 +4003,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "En man du flirtat med har tagit av sig jackan och står nära er vid baren.",
-    "text": "Gå fram och lägg handen under kanten på hans t-shirt mot magen. Låt fingrarna glida över huden och kyss honom."
+    "text": "Gå fram och lägg handen under nederkanten på hans T-shirt, mot magen. Låt fingrarna glida över huden och kyss honom."
   },
   {
     "id": "vix_n3_086",
@@ -4029,7 +4029,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Klubben spelar sista låten och mannen du haft kontakt med står kvar nära er när ljuset tänds.",
+    "context": "Klubben spelar sista låten och mannen du haft kontakt med står kvar tätt intill er när ljuset tänds.",
     "text": "Dra mannen intill dig och ge honom en lång kyss som avslutning på kvällen. Låt handen vila på hans rumpa över byxorna."
   },
   {
@@ -4102,7 +4102,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "En man följer med dig till grovköket för att hämta is medan din partner stannar strax utanför.",
-    "text": "Sätt dig på kanten av arbetsbänken, dra upp kjolen och trosorna åt sidan. Låt mannen gå ner på knä och slicka din fitta en stund medan din partner står strax utanför."
+    "text": "Sätt dig på kanten av arbetsbänken, dra upp kjolen och för trosorna åt sidan. Låt mannen gå ner på knä och slicka din fitta en stund medan din partner står strax utanför."
   },
   {
     "id": "vix_n3_097",
@@ -4318,7 +4318,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "En man du flirtat med ska gå hem och står kvar i hallen medan din partner hjälper de andra gästerna.",
-    "text": "Ge mannen en lång kyss till avsked. För handen innanför hans jacka över bröstet och ner till byxlinningen innan du släpper."
+    "text": "Ge mannen en lång kyss till avsked. För handen innanför hans jacka över bröstet och ner till byxlinningen innan ni skiljs åt."
   },
   {
     "id": "vix_n3_121",
@@ -4327,7 +4327,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Under er hemmafest står en manlig gäst ensam vid köksön medan din partner sitter i vardagsrummet och ser in mot köket.",
-    "text": "Gå fram till mannen vid köksön, kyss honom och ta hans hand mot ditt bröst över toppen. Låt honom känna dig medan din partner ser in från vardagsrummet."
+    "text": "Gå fram till mannen vid köksön, kyss honom och för hans hand mot ditt bröst över toppen. Låt honom känna dig medan din partner ser in från vardagsrummet."
   },
   {
     "id": "vix_n3_122",
@@ -4462,7 +4462,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Du och en manlig gäst hamnar i samma lag i ett brädspel medan din partner sitter mittemot.",
-    "text": "När ni vinner, dra mannen intill dig och kyss honom ordentligt. För handen under bordet och smek hans kuk genom byxorna medan din partner sitter mittemot."
+    "text": "När ni vinner, dra mannen intill dig och kyss honom ordentligt. För handen under bordet och smek hans kuk genom byxorna."
   },
   {
     "id": "vix_n3_137",
@@ -4480,7 +4480,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Du serverar dessert och mannen blir kvar med dig vid köksbänken medan din partner sitter vid bordet.",
-    "text": "Mata mannen med en sked dessert och kyss honom när han svalt. För sedan hans hand under din kjol mot insidan av ditt bara lår och låt den stanna nära troskanten."
+    "text": "Ge mannen en sked av desserten och kyss honom när han svalt. För sedan hans hand under din kjol mot insidan av ditt bara lår och låt den stanna nära troskanten."
   },
   {
     "id": "vix_n3_139",
@@ -4561,7 +4561,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Du sitter bredvid en manlig gäst i soffan med en skål snacks mellan er medan din partner sitter i fåtöljen.",
-    "text": "När era händer möts i skålen, ta hans hand och för den under din kjol upp på låret. Låt honom stanna nära troskanten."
+    "text": "När era händer möts i skålen, ta hans hand och för den under din kjol upp på låret. Låt handen stanna nära troskanten."
   },
   {
     "id": "vix_n3_148",
@@ -4579,7 +4579,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "En manlig gäst hjälper dig fälla ihop stolar i det tommare vardagsrummet medan din partner plockar undan vid bordet.",
-    "text": "När stolen är undanplockad, dra mannen intill väggen och kyss honom. För hans hand under din kjol mot insidan av ditt bara lår och låt den stanna nära trosorna."
+    "text": "När stolarna är undanplockade, dra mannen intill väggen och kyss honom. För hans hand under din kjol mot insidan av ditt bara lår och låt den stanna nära trosorna."
   },
   {
     "id": "vix_n3_150",
@@ -4597,7 +4597,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "Ni sitter i klubbens lounge med en man ni pratat med och hans hand ligger redan på ditt knä. Din partner sitter i fåtöljen mittemot.",
-    "text": "Lägg handen ovanpå mannens och för den högre upp på ditt lår. Låt honom stanna vid kanten på trosorna medan du håller din partners blick."
+    "text": "Lägg handen ovanpå mannens och för den högre upp på ditt lår. Låt honom stanna vid kanten på trosorna medan du håller kvar ögonkontakten med din partner."
   },
   {
     "id": "vix_n3_152",
@@ -4641,7 +4641,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "En man i baren ger dig en öppen komplimang och står kvar nära medan din partner lyssnar.",
+    "context": "En man i baren ger dig en direkt komplimang och står kvar tätt intill dig medan din partner lyssnar.",
     "text": "Lägg handen mot mannens mage och för den ner över hans kuk genom byxorna. Säg att du uppskattar att han är så tydlig."
   },
   {
@@ -4695,7 +4695,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "En man hjälper dig plocka upp handduken eller armbandet i relaxavdelningen och blir kvar nära när ni reser er.",
+    "context": "En man hjälper dig plocka upp handduken eller armbandet i relaxavdelningen och stannar nära dig när ni reser er.",
     "text": "Dra mannen intill dig och kyss honom. För handen ner över hans mage och lägg den över hans kuk genom byxorna eller handduken."
   },
   {
@@ -4731,7 +4731,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "En man skålar med er i baren och blir kvar nära efteråt.",
+    "context": "En man skålar med er i baren och stannar nära dig efteråt.",
     "text": "Ställ ner glaset, dra mannen intill dig och kyss honom. Lägg hans hand mot ditt bröst över toppen medan ni står kvar."
   },
   {
@@ -4794,7 +4794,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "Du och en man ni pratat med börjar dansa tillsammans när en långsammare låt kommer på i loungen. Din partner sitter kvar med sitt glas och följer er.",
+    "context": "Du och mannen som du och din partner redan har pratat med börjar dansa tillsammans när en långsammare låt kommer på i loungen. Din partner sitter kvar med sitt glas och följer er.",
     "text": "Dansa tätt omslingrad och kyss mannen med tungan. Låt hans händer glida innanför kanten på din klänning mot din bara rygg."
   },
   {
@@ -4804,7 +4804,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "Ni går in i ett ledigt lekrum med en man och din partner följer med. En madrass ligger fri längs väggen.",
-    "text": "Lägg dig på rygg på madrassen och dra trosorna åt sidan. Låt mannen gå ner mellan dina ben och slicka din fitta medan du håller din partners blick."
+    "text": "Lägg dig på rygg på madrassen och dra trosorna åt sidan. Låt mannen gå ner mellan dina ben och slicka din fitta medan du håller kvar ögonkontakten med din partner."
   },
   {
     "id": "vix_n3_175",
@@ -4822,7 +4822,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "Ni sitter i en hörnsoffa med en man som dragit dig intill sitt bröst. Din partner sitter bredvid.",
-    "text": "För handen ner över mannens mage och innanför byxlinningen. Ta hans kuk i handen och smek honom medan du ligger kvar mot hans bröst."
+    "text": "För handen ner över mannens mage och innanför byxlinningen. Ta hans kuk i handen och smek honom medan du lutar dig kvar mot hans bröst."
   },
   {
     "id": "vix_n3_177",
@@ -4894,7 +4894,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "En man ni fått kontakt med möter er vid bilen på en avskild parkering sent på kvällen. Din partner stannar några steg bort.",
-    "text": "Dra upp kjolen och trosorna åt sidan. Luta dig mot bilens kaross och låt mannen föra in två fingrar i dig medan din partner ser på."
+    "text": "Dra upp kjolen och för trosorna åt sidan. Luta dig mot bilens kaross och låt mannen föra in två fingrar i dig medan din partner ser på."
   },
   {
     "id": "vix_n4_005",
@@ -4956,7 +4956,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "Efter en stunds intensiv blickväxling på stan går din partner fram och pratar med en man. Du och mannen går in på en låsbar toalett i närheten medan din partner väntar utanför. Ni filmar uppdraget med mobilen.",
+    "context": "Efter att ni har mött varandras blickar flera gånger på stan går din partner fram och pratar med en man. Du och mannen går in på en låsbar toalett i närheten medan din partner väntar utanför. Ni filmar uppdraget med mobilen.",
     "text": "Öppna mannens jacka och skjorta, sug på hans bröstvårtor och smek hans kuk genom byxorna framför kameran. När ni är klara går ni ut till din partner igen."
   },
   {
@@ -5038,7 +5038,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Ni möter en man vid stadsparken och går tillsammans till bilen som står parkerad på en avskild plats i närheten.",
-    "text": "Sätt dig i baksätet, dra ner byxor och trosor och sära på benen. Låt mannen slicka din fitta medan din partner sitter i framsätet och filmar bakåt."
+    "text": "Sätt dig i baksätet, dra ner byxor och trosor och sära på benen. Låt mannen slicka din fitta medan din partner sitter i framsätet och filmar er."
   },
   {
     "id": "vix_n4_021",
@@ -5073,7 +5073,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "Efter en stunds blickväxling på tågstationen går din partner fram och pratar med en man. Du tar med mannen in på en låsbar toalett. Din partner väntar utanför och ni filmar själva med mobilen.",
+    "context": "Efter att ni har mött varandras blickar flera gånger på tågstationen går din partner fram och pratar med en man. Du tar med mannen in på en låsbar toalett. Din partner väntar utanför och ni filmar själva med mobilen.",
     "text": "Blotta brösten för mannen och låt honom suga på dem medan du smeker din fitta framför kameran. Klä på dig och gå ut till din partner igen."
   },
   {
@@ -5100,7 +5100,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "En man ni chattat med möter er vid tågstationen. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "En man ni chattat med möter er vid tågstationen. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Öppna mannens gylf, ta hans kuk i munnen och sug honom medan kameran rullar. När ni är klara går ni ut till din partner igen."
   },
   {
@@ -5154,7 +5154,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Din partner har spanat in en man vid bardisken och presenterat er. Ni går in på en låsbar toalett tillsammans. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
+    "context": "Din partner har spanat in en man vid bardisken och presenterat er. Du och mannen går in på en låsbar toalett. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
     "text": "Dra ner toppen och blotta brösten. Låt mannen suga på dina bröstvårtor medan du runkar hans kuk framför kameran. Klä på dig och gå tillbaka ut till din partner."
   },
   {
@@ -5199,7 +5199,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "En man ni haft kontakt med väntar på puben. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "En man ni haft kontakt med väntar på puben. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Låt mannen dra ner dina trosor, föra in fingrarna i din fitta och kyssa dig framför kameran. Klä på dig och gå sedan ut till din partner."
   },
   {
@@ -5226,7 +5226,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "En man ni bestämt träff med möter er på puben. Ni går in på en låsbar toalett tillsammans. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
+    "context": "En man ni bestämt träff med möter er på puben. Du och mannen går in på en låsbar toalett. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
     "text": "Gå ner på knä framför mannen och sug honom tills han kommer i din mun framför kameran. När ni är klara går ni ut till din partner igen."
   },
   {
@@ -5271,7 +5271,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Din partner har fått kontakt med en man på puben. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "Din partner har fått kontakt med en man på puben. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Stå tätt intill mannen, ta fram hans kuk och runka honom medan kameran rullar. Gå sedan ut till din partner igen."
   },
   {
@@ -5307,7 +5307,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Din partner har tagit kontakt med en man vid disken. Ni går in på en låsbar toalett tillsammans. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
+    "context": "Din partner har tagit kontakt med en man vid disken. Du och mannen går in på en låsbar toalett. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
     "text": "Gå ner på knä framför mannen, öppna hans byxor och ta kuken i munnen. Sug honom med djupa tag framför kameran."
   },
   {
@@ -5352,7 +5352,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "En man ni bestämt träff med väntar på er på puben. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "En man ni bestämt träff med väntar på er på puben. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Dra ner trosorna, böj dig fram mot handfatet och låt mannen gå ner bakom dig och slicka din fitta framför kameran. Klä på dig och gå sedan ut till din partner."
   },
   {
@@ -5388,7 +5388,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "En man ni fått kontakt med möter er på puben. Ni går in på en låsbar toalett tillsammans. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
+    "context": "En man ni fått kontakt med möter er på puben. Du och mannen går in på en låsbar toalett. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
     "text": "Låt mannen dra ner dina trosor och smeka din fitta medan han kysser din hals framför kameran. Klä på dig och gå sedan ut till din partner."
   },
   {
@@ -5406,7 +5406,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Din partner har pekat ut en man på dansgolvet och presenterat er. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "Din partner har pekat ut en man på dansgolvet och presenterat er. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Gå ner på knä framför mannen, öppna hans byxor och ta hans kuk i munnen. Sug honom framför kameran tills han griper tag i ditt hår. Gå sedan tillbaka ut till din partner."
   },
   {
@@ -5451,7 +5451,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man ni haft kontakt med möter er på klubben. Ni går in på en låsbar toalett tillsammans. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
+    "context": "En man ni haft kontakt med möter er på klubben. Du och mannen går in på en låsbar toalett. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
     "text": "Sätt dig på huk framför mannen, ta fram hans kuk och runka honom tills han sprutar framför kameran. Gå sedan tillbaka ut till din partner."
   },
   {
@@ -5469,7 +5469,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man ni bestämt träff med väntar på klubben. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "En man ni bestämt träff med väntar på klubben. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Låt mannen dra ner byxlinningen och föra in två fingrar i dig medan du håller i hans arm framför kameran. Gå sedan ut till din partner."
   },
   {
@@ -5496,7 +5496,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man ni chattat med väntar på klubben. Ni går in på en låsbar toalett tillsammans. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
+    "context": "En man ni chattat med väntar på klubben. Du och mannen går in på en låsbar toalett. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
     "text": "Gå ner på knä framför mannen, ta hans kuk i munnen och sug honom med djupa tag tills han kommer i din mun framför kameran."
   },
   {
@@ -5550,7 +5550,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man ni inviterat dit möter er på klubben. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "En man ni inviterat dit möter er på klubben. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Böj dig fram mot handfatet, dra trosorna åt sidan och låt mannen gå ner bakom dig och slicka din fitta framför kameran."
   },
   {
@@ -5613,7 +5613,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "Din partner har tagit med en man från klubben. Ni går in på en låsbar toalett tillsammans. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
+    "context": "Din partner har tagit med en man från klubben. Du och mannen går in på en låsbar toalett. Din partner blir kvar utanför och ni startar videoinspelningen själva.",
     "text": "Sätt dig på knä framför mannen, öppna hans gylf och ta hans kuk i munnen. Sug honom framför kameran och gå sedan ut till din partner."
   },
   {
@@ -5640,7 +5640,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man ni fått kontakt med möter er på klubben. Ni går tillsammans in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
+    "context": "En man ni fått kontakt med möter er på klubben. Du och mannen går in på en låsbar toalett medan din partner stannar utanför. Mobilen spelar in hela uppdraget.",
     "text": "Låt mannen smeka din fitta under trosorna medan du kysser honom framför kameran."
   },
   {
@@ -5658,7 +5658,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "nightclub"
     ],
-    "context": "En man ni pratat med tidigare möter er vid klubbens entré. Du tar med honom in på en låsbar toalett och din partner väntar utanför. Ni sätter mobilen på inspelning.",
+    "context": "En man ni pratat med tidigare möter er vid klubbens entré. Du tar med honom in på en låsbar toalett och din partner väntar utanför. Ni startar inspelningen på mobilen.",
     "text": "Låt mannen dra ner dina trosor och smeka din fitta medan han kysser din hals framför kameran."
   },
   {
@@ -5694,7 +5694,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "Din partner har tagit med en man till det stängda badrummet under festen.",
+    "context": "Din partner har tagit med en man till badrummet under festen.",
     "text": "Din partner kliver in och stänger dörren bakom er. Sätt dig på handfatet, dra upp kjolen och låt mannen slicka din fitta medan din partner ser på."
   },
   {
@@ -5721,7 +5721,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "En man ni bjudit dit till festen väntar i det mörka arbetsrummet.",
+    "context": "En man ni bjudit till festen väntar i det mörka arbetsrummet.",
     "text": "Din partner står vid skrivbordet och tittar på. Låt mannen trycka upp dig mot bokhyllan, dra åt sidan dina trosor och trycka in två fingrar hårt i dig medan du kysser honom."
   },
   {
@@ -5848,7 +5848,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "Din partner har fått kontakt med en man på festen och tar med honom till ett avskilt trapphus där inga andra gäster rör sig.",
-    "text": "Din partner står ett steg upp. Sätt dig på trappsteget, dra ner mannens gylf och runka honom medan du håller hans blick."
+    "text": "Din partner står ett steg upp. Sätt dig på trappsteget, dra ner mannens gylf och runka honom medan du håller kvar ögonkontakten."
   },
   {
     "id": "vix_n4_111",
@@ -5856,8 +5856,8 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "En man ni haft kontakt med följer med er till ett avskilt gästrum med en soffgrupp. De andra gästerna är kvar i andra delen av huset.",
-    "text": "Sätt dig i mannens knä med ryggen mot hans bröst. Ta fram hans kuk och gnid din fitta mot den medan din partner står framför och ser på."
+    "context": "En man ni haft kontakt med följer med er till ett avskilt gästrum med en soffgrupp. De andra gästerna är kvar i en annan del av huset.",
+    "text": "Sätt dig i mannens knä med ryggen mot hans bröst. Ta fram hans kuk och gnid din fitta mot den medan din partner står framför er och ser på."
   },
   {
     "id": "vix_n4_112",
@@ -5910,7 +5910,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "En man ni bjudit till festen följer med er till den avskilda hallkorridoren när resten av gästerna är i andra delen av huset.",
+    "context": "En man ni bjudit till festen följer med er till den avskilda korridoren när resten av gästerna är i en annan del av huset.",
     "text": "Pressa ryggen mot mannen i den mörka korridoren och för hans hand innanför dina trosor. Låt honom smeka din fitta bakifrån medan din partner ser på."
   },
   {
@@ -5974,7 +5974,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "En man ni bjudit hem står kvar i hallen och väntar på sin taxi efter att de andra gästerna gått vidare till vardagsrummet.",
-    "text": "Dra upp kjolen och luta dig över hallbordet. Låt mannen gå ner bakom dig och slicka din fitta medan din partner ser på från hallöppningen."
+    "text": "Dra upp kjolen och luta dig över hallbordet. Låt mannen gå ner bakom dig och slicka din fitta medan din partner ser på från dörröppningen till hallen."
   },
   {
     "id": "vix_n4_125",
@@ -6081,7 +6081,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "at_home"
     ],
-    "context": "En manlig gäst står ensam ute på den mörka altanen. Din partner stannar i dörröppningen medan du går ut till honom.",
+    "context": "En manlig gäst står ensam ute på den mörka altanen. Din partner stannar i dörröppningen medan du går ut till gästen.",
     "text": "Gå fram, ta hans hand och led den innanför din blus. Låt honom knåda dina bröst medan du kysser honom öppet inför partnerns blick."
   },
   {
@@ -6261,7 +6261,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "Din partner har i baren pratat med en man och uppmanat dig att följa med honom till ett bås för en förbestämd stund.",
+    "context": "Din partner har i baren pratat med en man och uppmanat dig att följa med honom till ett bås för en stund ni har kommit överens om i förväg.",
     "text": "Följ med mannen in i det mörka båset, dra ner hans byxor och runka honom med snabba tag tills han sprutar på dina händer."
   },
   {
@@ -6342,7 +6342,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "En man ni stämt träff med i relaxavdelningen bjuder in dig till en avskild solstol.",
+    "context": "En man ni stämt träff med i relaxavdelningen bjuder in dig till en solstol som står lite avsides.",
     "text": "Din partner sitter i stolen intill. Sätt dig i knät på mannen, dra ner hans byxor och gnid din fitta mot hans kuk."
   },
   {
@@ -6577,7 +6577,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Mannen ni bjudit in till ett privat hotellrum väntar på er.",
-    "text": "Lägg dig på sängen och låt mannen knulla dig långsamt medan din partner filmar och håller din blick genom skärmen."
+    "text": "Lägg dig på sängen och låt mannen knulla dig långsamt medan din partner filmar och håller kvar ögonkontakten genom skärmen."
   },
   {
     "id": "vix_n5_012",
@@ -6703,7 +6703,7 @@ const VIXEN_DATABASE = [
       "on_the_town"
     ],
     "context": "Din partner bjuder med en man ni träffat på stan ut till bilen som står parkerad avskilt.",
-    "text": "Böj dig fram över baksätet och låt mannen knulla dig bakifrån medan din partner sitter i framsätet och följer er i backspegeln."
+    "text": "Böj dig fram över baksätet och låt mannen knulla dig bakifrån medan din partner sitter i framsätet och ser er i backspegeln."
   },
   {
     "id": "vix_n5_026",
@@ -6747,7 +6747,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "on_the_town"
     ],
-    "context": "Mannen ni träffat på stan följer med dig in på ett låsbart toalettutrymme. Din partner stannar utanför och ni sätter mobilen på inspelning.",
+    "context": "Mannen ni träffat på stan följer med dig in på en toalett som går att låsa. Din partner stannar utanför och ni startar inspelningen på mobilen.",
     "text": "Gå ner på knä framför mannen och sug honom framför kameran. Res dig sedan, dra upp kjolen och låt honom knulla dig stående medan inspelningen fortsätter."
   },
   {
@@ -6828,7 +6828,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Din partner har bjudit med en man från puben ut till bilen en stund. Ni parkerar längst bort där ni inte har insyn från andra gäster.",
+    "context": "Din partner har bjudit med en man från puben ut till bilen en stund. Ni parkerar längst bort där de andra gästerna inte kan se in.",
     "text": "Böj dig över baksätet och låt mannen knulla dig bakifrån medan din partner ser på från framsätet."
   },
   {
@@ -6846,7 +6846,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Mannen ni har skrivit med möter er vid baren. Du går in på en låsbar toalett med honom medan din partner väntar utanför. Ni sätter mobilen på inspelning.",
+    "context": "Mannen ni har skrivit med möter er vid baren. Du går in på en låsbar toalett med honom medan din partner väntar utanför. Ni startar inspelningen på mobilen.",
     "text": "Lägg ena benet på toalettlocket och låt mannen knulla dig stående tills han kommer i dig medan kameran rullar."
   },
   {
@@ -6954,7 +6954,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "bar_pub"
     ],
-    "context": "Mannen ni har skrivit med kommer till puben. Du och mannen går in på ett låsbart toalettutrymme och din partner väntar kvar utanför. Mobilen får filma från handfatet.",
+    "context": "Mannen ni har skrivit med kommer till puben. Du och mannen går in på en toalett som går att låsa och din partner väntar kvar utanför. Mobilen får filma från handfatet.",
     "text": "Sätt dig på handfatet och låt mannen knulla dig. När han är nära fortsätter ni framför kameran tills han kommer över dig."
   },
   {
@@ -6991,7 +6991,7 @@ const VIXEN_DATABASE = [
       "bar_pub"
     ],
     "context": "Efter puben fortsätter ni till en privat efterfest. En man ni träffat på puben väntar i ett ledigt sovrum medan din partner följer med in.",
-    "text": "Böj dig över sängkanten och låt mannen knulla dig bakifrån medan din partner står framför och ser på."
+    "text": "Böj dig över sängkanten och låt mannen knulla dig bakifrån medan din partner står framför er och ser på."
   },
   {
     "id": "vix_n5_058",
@@ -7162,7 +7162,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Under klubbkvällen går ni ut till bilen en stund med en man ni har träffat på klubben. Ni sätter er där bilen står utan insyn.",
-    "text": "Sug mannen i baksätet medan han fingrar dig. Vänd dig sedan på alla fyra och låt honom knulla dig medan din partner tittar på från framsätet. Gå sedan tillbaka in på klubben."
+    "text": "Sug mannen i baksätet medan han fingrar dig. Vänd dig sedan om och ställ dig på alla fyra och låt honom knulla dig medan din partner tittar på från framsätet. Gå sedan tillbaka in på klubben."
   },
   {
     "id": "vix_n5_077",
@@ -7180,7 +7180,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Efter klubben fortsätter ni till en efterfest med ett par ni känner. En man ni träffat på klubben väntar på dig i gästrummet.",
-    "text": "Ställ dig på knä vid sängkanten och låt mannen slicka dig bakifrån. Låt honom sedan knulla dig analt medan din partner står framför och ser på."
+    "text": "Ställ dig på knä vid sängkanten och låt mannen slicka dig bakifrån. Låt honom sedan knulla dig analt medan din partner står framför er och ser på."
   },
   {
     "id": "vix_n5_079",
@@ -7252,7 +7252,7 @@ const VIXEN_DATABASE = [
       "nightclub"
     ],
     "context": "Ni lämnar klubben och tar hissen upp till hotellrummet. En man ni träffat på klubben väntar vid sängen.",
-    "text": "Rid mannen hårt tills han är nära. Lyft av och låt honom spruta över dina bröst medan din partner ser på."
+    "text": "Rid mannen hårt tills han är nära. Lyft dig från honom och låt honom spruta över dina bröst medan din partner ser på."
   },
   {
     "id": "vix_n5_087",
@@ -7342,7 +7342,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "En man och en kvinna från festen följer med er in i gästrummet.",
-    "text": "Lägg dig med mannen i gästsängen medan kvinnan drar ner din partner bredvid sig. Låt mannen knulla dig och håll partnerns blick när kvinnan börjar kyssa honom."
+    "text": "Lägg dig med mannen i gästsängen medan kvinnan drar ner din partner bredvid sig. Låt mannen knulla dig och håll kvar ögonkontakten med din partner när kvinnan börjar kyssa honom."
   },
   {
     "id": "vix_n5_097",
@@ -7395,7 +7395,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "private_party"
     ],
-    "context": "En man ni träffat på festen väntar på ditt initiativ i gästrummet.",
+    "context": "En man ni träffat på festen väntar i gästrummet, dit du har bett honom att gå.",
     "text": "Sätt dig grensle över mannen på gästsängen och rid honom medan din partner sitter bredvid och ser på."
   },
   {
@@ -7477,7 +7477,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "Mannen ni har skrivit med väntar på er i ett privat rum sent på natten.",
-    "text": "Sätt dig grensle över mannen och rid honom medan din partner sitter bakom och ser på."
+    "text": "Sätt dig grensle över mannen och rid honom medan din partner sitter bakom er och ser på."
   },
   {
     "id": "vix_n5_112",
@@ -7558,7 +7558,7 @@ const VIXEN_DATABASE = [
       "private_party"
     ],
     "context": "En man ni träffat på festen står framför dig vid gästsängen medan din partner sitter en bit bort och ser på.",
-    "text": "Gå ner på knä framför mannen och sug honom tills han kommer i din mun medan din partner ser på."
+    "text": "Gå ner på knä framför mannen och sug honom tills han kommer i din mun."
   },
   {
     "id": "vix_n5_121",
@@ -7747,7 +7747,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Tidigt på morgonen efter festen sitter du, din partner och en manlig gäst kvar i sovrummet.",
-    "text": "Sätt dig grensle över gästen, ta hans kuk i dig och rid honom medan din partner sitter bakom och ser på."
+    "text": "Sätt dig grensle över gästen, ta hans kuk i dig och rid honom medan din partner sitter bakom er och ser på."
   },
   {
     "id": "vix_n5_142",
@@ -7774,7 +7774,7 @@ const VIXEN_DATABASE = [
       "at_home"
     ],
     "context": "Ni har dragit er undan till gästrummet med en manlig gäst och fått rummet helt för er själva.",
-    "text": "Ställ dig på alla fyra på gästsängen och låt mannen knulla dig bakifrån medan din partner står framför och ser på."
+    "text": "Ställ dig på alla fyra på gästsängen och låt mannen knulla dig bakifrån medan din partner står framför er och ser på."
   },
   {
     "id": "vix_n5_145",
@@ -7846,7 +7846,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "Mannen ni valt ut väntar på er i ett privat lekrum på klubben.",
-    "text": "Gå ner på knä och sug mannen lugnt medan din partner håller din blick. När mannen är nära, res dig, lägg dig över sängen och låt honom knulla dig medan din partner ser på."
+    "text": "Gå ner på knä och sug mannen lugnt medan din partner håller kvar ögonkontakten. När mannen är nära, res dig, lägg dig över sängen och låt honom knulla dig medan din partner ser på."
   },
   {
     "id": "vix_n5_153",
@@ -7873,7 +7873,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "En man från loungen följer med er in i ett privat lekrum och ställer sig nära väggen.",
-    "text": "Lägg ena benet över mannens höft och låt honom knulla dig mot väggen medan din partner står en bit bakom och ser på."
+    "text": "Lägg ena benet över mannens höft och låt honom knulla dig mot väggen medan din partner står en bit bakom er och ser på."
   },
   {
     "id": "vix_n5_156",
@@ -7962,7 +7962,7 @@ const VIXEN_DATABASE = [
     "environments": [
       "swingers_club"
     ],
-    "context": "Du och din partner träffar en man i relaxavdelningen som bjuder med er till en avskild säng.",
+    "context": "Du och din partner träffar en man på relaxavdelningen. Han bjuder med er till en säng som står lite avsides.",
     "text": "Sätt dig grensle över mannen, ta hans kuk i dig och rid honom medan din partner sitter i stolen intill och ser på."
   },
   {
@@ -8062,7 +8062,7 @@ const VIXEN_DATABASE = [
       "swingers_club"
     ],
     "context": "En man ni träffat på klubben ligger under dig i ett privat lekrum medan din partner sitter vid sängkanten.",
-    "text": "Rid mannen hårt tills han är nära. Lyft av och låt honom spruta över dina bröst medan din partner sitter vid sängkanten och ser på."
+    "text": "Rid mannen hårt tills han är nära. Kliv av honom och låt honom spruta över dina bröst medan din partner ser på."
   },
   {
     "id": "vix_n5_177",

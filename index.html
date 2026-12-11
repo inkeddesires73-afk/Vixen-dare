@@ -178,11 +178,11 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=39', { updateViaCache: 'none' }).catch(() => {});
+            navigator.serviceWorker.register('./sw.js?v=40', { updateViaCache: 'none' }).catch(() => {});
             });
         }
     </script>
-    <script src="tasks.js"></script>
+    <script src="tasks.js?v=57"></script>
     <script src="script.js?v=56"></script>
     <script src="cloud-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
