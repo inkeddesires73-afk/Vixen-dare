@@ -115,6 +115,7 @@
             const next = currentState();
             next.revision = remote.revision;
             next.pending = null;
+            next.inFlight = null;
             next.conflictRemote = null;
             storeCurrent(next);
             const conflict = $('cloud-conflict-actions');
@@ -141,8 +142,15 @@
         if (tombstone && !remote) {
             state.deletedAt = tombstone.deleted_at;
             state.pending = null;
+            state.inFlight = null;
             writeState(user.id, state);
             setStatus('Molnbackupen är raderad. Du kan börja om med denna enhets data när du vill.', 'quiet');
+            return;
+        }
+
+        if (state.inFlight || state.pending) {
+            if (state.conflictRemote) showConflict(remote || state.conflictRemote);
+            else await flush();
             return;
         }
 
@@ -169,85 +177,120 @@
         showConflict(remote);
     }
 
-    async function acknowledgeOrConflict(pending, remote) {
-        if (remote?.last_mutation_id === pending.mutationId) {
-            const state = currentState();
-            state.revision = remote.revision;
-            state.pending = null;
-            storeCurrent(state);
-            setStatus('Sparat i molnet.', 'success');
+    function finishUpload(userId, upload, acknowledged) {
+        if (cloud.user?.id !== userId) return false;
+        // A newer change may have been queued while the earlier request was in flight.
+        // Re-read local state and acknowledge only the snapshot we actually sent.
+        const latest = readState(userId);
+        if (latest.deletedAt || latest.inFlight?.mutationId !== upload.mutationId) return false;
+        latest.revision = acknowledged.revision;
+        latest.inFlight = null;
+        if (latest.pending) latest.pending.expectedRevision = acknowledged.revision;
+        writeState(userId, latest);
+        if (latest.pending) {
+            setStatus('Sparar nyare ändringar…', 'quiet');
             return true;
         }
+        setStatus('Sparat i molnet.', 'success');
+        return false;
+    }
+
+    function acknowledgeOrConflict(userId, upload, remote) {
+        if (cloud.user?.id !== userId) return false;
+        const latest = readState(userId);
+        if (latest.deletedAt || latest.inFlight?.mutationId !== upload.mutationId) return false;
+        if (remote?.last_mutation_id === upload.mutationId) {
+            return finishUpload(userId, upload, remote);
+        }
+        if (!remote) throw new Error('Kunde inte bekräfta molnsparningen.');
         showConflict(remote);
         return false;
     }
 
-    async function flush() {
+    async function flush(canRetry = true) {
         if (!cloud.configured || !cloud.user || cloud.syncing || !navigator.onLine) return;
-        const state = currentState();
-        const pending = state.pending;
-        if (!pending || pending.accountId !== cloud.user.id || state.deletedAt) return;
+        const userId = cloud.user.id;
+        const state = readState(userId);
+        const upload = state.inFlight || state.pending;
+        if (!upload || upload.accountId !== userId || state.deletedAt || state.conflictRemote) return;
 
         cloud.syncing = true;
+        if (!state.inFlight) {
+            state.inFlight = upload;
+            state.pending = null;
+            writeState(userId, state);
+        }
+        let followUp = false;
+        let retry = false;
         setStatus('Sparar…', 'quiet');
         try {
-            const remoteState = await fetchRemote(cloud.user.id);
+            const remoteState = await fetchRemote(userId);
+            if (cloud.user?.id !== userId) return;
+            const latestLocal = readState(userId);
+            if (latestLocal.deletedAt || latestLocal.inFlight?.mutationId !== upload.mutationId) return;
             if (remoteState.tombstone && !remoteState.progress) {
-                state.deletedAt = remoteState.tombstone.deleted_at;
-                state.pending = null;
-                storeCurrent(state);
+                latestLocal.deletedAt = remoteState.tombstone.deleted_at;
+                latestLocal.pending = null;
+                latestLocal.inFlight = null;
+                writeState(userId, latestLocal);
+                setSignedInUi(true);
                 setStatus('Molnbackupen har raderats. Den gamla enheten skickar inte upp data igen.', 'warning');
                 return;
             }
 
             const remote = remoteState.progress;
+            if (remote?.last_mutation_id === upload.mutationId) {
+                followUp = finishUpload(userId, upload, remote);
+                return;
+            }
             if (!remote) {
+                if (upload.expectedRevision !== 0) throw new Error('Bekräftad molnversion kunde inte läsas.');
                 const { data, error } = await cloud.client.from('vixen_progress').insert({
-                    user_id: cloud.user.id,
+                    user_id: userId,
                     revision: 1,
-                    payload: pending.snapshot,
-                    last_mutation_id: pending.mutationId
+                    payload: upload.snapshot,
+                    last_mutation_id: upload.mutationId
                 }).select('revision,last_mutation_id').single();
-                if (error) {
-                    const latest = await fetchRemote(cloud.user.id);
-                    await acknowledgeOrConflict(pending, latest.progress);
+                if (error || !data) {
+                    const latest = await fetchRemote(userId);
+                    followUp = acknowledgeOrConflict(userId, upload, latest.progress);
                     return;
                 }
-                state.revision = data.revision;
-                state.pending = null;
-                storeCurrent(state);
-                setStatus('Sparat i molnet.', 'success');
+                followUp = finishUpload(userId, upload, data);
                 return;
             }
 
-            if (remote.revision !== pending.expectedRevision) {
-                await acknowledgeOrConflict(pending, remote);
+            if (remote.revision !== upload.expectedRevision) {
+                followUp = acknowledgeOrConflict(userId, upload, remote);
                 return;
             }
 
             const { data, error } = await cloud.client.from('vixen_progress')
                 .update({
-                    revision: pending.expectedRevision + 1,
-                    payload: pending.snapshot,
-                    last_mutation_id: pending.mutationId,
+                    revision: upload.expectedRevision + 1,
+                    payload: upload.snapshot,
+                    last_mutation_id: upload.mutationId,
                     updated_at: new Date().toISOString()
                 })
-                .eq('user_id', cloud.user.id)
-                .eq('revision', pending.expectedRevision)
+                .eq('user_id', userId)
+                .eq('revision', upload.expectedRevision)
                 .select('revision,last_mutation_id');
             if (error || !data?.length) {
-                const latest = await fetchRemote(cloud.user.id);
-                await acknowledgeOrConflict(pending, latest.progress);
+                const latest = await fetchRemote(userId);
+                followUp = acknowledgeOrConflict(userId, upload, latest.progress);
                 return;
             }
-            state.revision = data[0].revision;
-            state.pending = null;
-            storeCurrent(state);
-            setStatus('Sparat i molnet.', 'success');
+            followUp = finishUpload(userId, upload, data[0]);
         } catch (_) {
-            setStatus('Sparat på enheten – väntar på internet.', 'warning');
+            if (cloud.user?.id === userId && !readState(userId).deletedAt) {
+                setStatus('Sparat på enheten – väntar på internet.', 'warning');
+                retry = canRetry && navigator.onLine;
+            }
         } finally {
             cloud.syncing = false;
+            if (followUp) window.setTimeout(() => { void flush(); }, 0);
+            else if (retry) window.setTimeout(() => { if (cloud.user?.id === userId) void flush(false); }, 800);
+            else if (cloud.user && cloud.user.id !== userId) window.setTimeout(() => { void flush(); }, 0);
         }
     }
 
@@ -301,6 +344,7 @@
         const remote = state.conflictRemote;
         if (!remote) return;
         state.revision = remote.revision;
+        state.inFlight = null;
         state.pending = {
             accountId: cloud.user.id,
             expectedRevision: remote.revision,
@@ -359,6 +403,7 @@
         const state = currentState();
         state.deletedAt = new Date().toISOString();
         state.pending = null;
+        state.inFlight = null;
         state.conflictRemote = null;
         storeCurrent(state);
         $('cloud-version-list').hidden = true;
@@ -385,6 +430,7 @@
         if (oldUser) {
             const state = readState(oldUser.id);
             state.pending = null;
+            state.inFlight = null;
             writeState(oldUser.id, state);
         }
         await cloud.client.auth.signOut();

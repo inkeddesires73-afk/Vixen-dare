@@ -178,7 +178,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=40', { updateViaCache: 'none' }).catch(() => {});
+            navigator.serviceWorker.register('./sw.js?v=41', { updateViaCache: 'none' }).catch(() => {});
             });
         }
     </script>
@@ -186,7 +186,7 @@
     <script src="script.js?v=56"></script>
     <script src="cloud-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="cloud-sync.js"></script>
+    <script src="cloud-sync.js?v=58"></script>
 
 </body>
 </html>
