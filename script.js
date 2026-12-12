@@ -607,7 +607,8 @@ function renderLists() {
     if (environmentContextEl) environmentContextEl.textContent = ENVIRONMENTS[userProgress.environment]?.description || 'Välj miljö för att anpassa uppdragen.';
 
     if (activeEl) {
-        activeEl.innerHTML = '';
+        const openProfiles = new Set(Array.from(activeEl.querySelectorAll('details[data-profile-id][open]'), item => item.dataset.profileId));
+        let activeMarkup = '';
         // Sparade aktiva ID:n behålls tills miljövalet drar om på samma nivå.
         const visibleTaskIds = ENVIRONMENTS[userProgress.environment] ? userProgress.activeTasks : [];
         visibleTaskIds.forEach(id => {
@@ -617,7 +618,7 @@ function renderLists() {
                 const context = typeof view.context === 'string' && view.context.trim()
                     ? `<p class="task-context">${escapeHtml(view.context)}</p>`
                     : '';
-                activeEl.innerHTML += `
+                activeMarkup += `
                 <article class="task-card n${t.level}">
                     <div class="task-card-top">
                         <span class="task-level">Nivå ${t.level}</span>
@@ -629,9 +630,11 @@ function renderLists() {
                         <button type="button" class="done-btn" onclick="completeTask('${t.id}')">Slutfört</button>
                         <button type="button" class="skip-btn" onclick="skipTask('${t.id}')">Lägg åt sidan</button>
                     </div>
+                    ${window.VixenProfiles?.cardMarkup(t.id, openProfiles.has(t.id)) || ''}
                 </article>`;
             }
         });
+        activeEl.innerHTML = activeMarkup;
     }
 
     if (skippedEl) {

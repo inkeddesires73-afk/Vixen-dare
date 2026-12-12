@@ -257,6 +257,7 @@ main.guide-page{margin-top:32px}
  nav .guide-primary-tabs>.tab-btn{margin:0!important;min-width:0;min-height:44px;padding:3px 1px!important;white-space:normal;line-height:1.2;font-size:9px;letter-spacing:.035em;text-align:center;overflow-wrap:normal}
 }
 </style>
+    <link rel="stylesheet" href="card-profile.css?v=4">
 </head>
 <body class="min-h-screen pb-32">
 
@@ -454,7 +455,7 @@ main.guide-page{margin-top:32px}
         <section id="content-levels" class="tab-content hidden space-y-8">
             <div class="text-center space-y-4">
                 <h2 class="text-3xl font-serif italic text-stone-800">Nivåernas Anatomi</h2>
-                <p class="text-muted text-sm px-8 leading-relaxed">Analysera nivåernas profil. Klicka på nivåerna för att se hur balansen mellan risk, exponering och intensitet skiftar.</p>
+                <p class="text-muted text-sm px-3 leading-relaxed">Guld visar nivåns fasta profil. Exponeringen ligger mitt bland de uppskattade exponeringsvärdena för korten på nivån. Hög intensitet betyder inte att uppdraget sker öppet. Skalan går från 0 till 10.</p>
             </div>
 
             <div class="levels-chart-panel">
@@ -462,6 +463,20 @@ main.guide-page{margin-top:32px}
                     <canvas id="levelChart"></canvas>
                 </div>
             </div>
+
+            <div class="vixen-profile-guide" id="profile-guide-example">
+                <label class="profile-controls" for="profile-compare"><input type="checkbox" id="profile-compare"> Jämför med exempelkortet (rosa)</label>
+                <details>
+                    <summary>Vad betyder de fem axlarna?</summary>
+                    <div class="profile-axis-notes" id="profile-axis-notes"></div>
+                </details>
+                <h3>Exempelkort</h3>
+                <p class="profile-situation" id="profile-example-context"></p>
+                <p id="profile-example-task"></p>
+                <p class="profile-reason" id="profile-example-why"></p>
+                <ul class="vixen-profile-score-list" id="profile-example-scores" hidden></ul>
+            </div>
+
 
             <div class="grid grid-cols-1 gap-3 px-2">
                 <button onclick="updateLevelChart(0)" class="lvl-btn nude-card p-4 rounded-2xl text-left border-l-4 border-l-[#c5a059] bg-stone-50">
@@ -656,7 +671,7 @@ main.guide-page{margin-top:32px}
         let levelChart = null;
 
         const levelData = [
-            [2, 1, 1, 8, 2], [4, 3, 2, 9, 4], [7, 6, 6, 5, 7], [9, 8, 8, 3, 9], [10, 10, 10, 2, 10]
+            [2, 3, 1, 8, 2], [4, 3, 2, 9, 4], [7, 3, 6, 5, 7], [9, 2, 8, 3, 9], [10, 1, 10, 2, 10]
         ];
 
         function initTermChart() {
@@ -688,12 +703,27 @@ main.guide-page{margin-top:32px}
             });
         }
 
-        function updateLevelChart(idx) {
-            if (!levelChart) initLevelChart();
+        let selectedProfileLevel = 0;
+        function syncExampleProfile(idx) {
+            selectedProfileLevel = idx;
+            const compare = Boolean(document.getElementById('profile-compare')?.checked);
+            const scores = window.VixenProfiles?.exampleScores(idx);
+            const list = document.getElementById('profile-example-scores');
+            if (list) list.hidden = !compare;
             if (levelChart) {
                 levelChart.data.datasets[0].data = levelData[idx];
+                levelChart.data.datasets.splice(1);
+                if (compare && scores) levelChart.data.datasets.push({
+                    label: 'Exempelkort', data: scores, backgroundColor: 'rgba(190,93,105,.18)',
+                    borderColor: '#aa525c', borderWidth: 2, pointBackgroundColor: '#aa525c', tension: 0.3
+                });
                 levelChart.update();
             }
+            window.VixenProfiles?.guideUpdate(idx);
+        }
+        function updateLevelChart(idx) {
+            if (!levelChart) initLevelChart();
+            syncExampleProfile(idx);
             const levelsSection = document.getElementById('content-levels');
             if (levelsSection) levelsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             document.querySelectorAll('.lvl-btn').forEach((b, i) => {
@@ -759,5 +789,14 @@ main.guide-page{margin-top:32px}
         }
     </script>
 <script src="guide-language.js"></script>
+<script src="tasks.js?v=57"></script>
+<script src="cards-en.js"></script>
+<script src="card-profile-data.js"></script>
+<script src="card-profiles.js?v=5"></script>
+<script>
+document.getElementById('profile-compare').addEventListener('change', () => syncExampleProfile(selectedProfileLevel));
+window.VixenProfiles?.guideAxisNotes();
+syncExampleProfile(0);
+</script>
 </body>
 </html>

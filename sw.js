@@ -1,9 +1,12 @@
-const CACHE_NAME = 'vixen-dare-cache-language-full-v5';
+const CACHE_NAME = 'vixen-dare-cache-card-profiles-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css?v=50',
-  './script.js?v=60',
+  './script.js?v=63',
+  './card-profile-data.js',
+  './card-profiles.js?v=5',
+  './card-profile.css?v=4',
   './language-dictionary.js',
   './cards-en.js',
   './language-pilot.js',

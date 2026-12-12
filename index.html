@@ -32,6 +32,7 @@ button#welcome-lang{position:relative;isolation:isolate;width:54px;min-height:44
 .top-help-actions .top-guide-btn{padding-inline:14px;letter-spacing:.7px;white-space:nowrap}
 @media(max-width:480px){.top-help-actions{gap:6px}.top-help-actions .top-guide-btn{padding:9px 10px;font-size:.66rem;letter-spacing:.25px}}
 </style>
+    <link rel="stylesheet" href="card-profile.css?v=4">
 </head>
 <body>
 
@@ -196,7 +197,7 @@ button#welcome-lang{position:relative;isolation:isolate;width:54px;min-height:44
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=47', { updateViaCache: 'none' }).catch(() => {});
+            navigator.serviceWorker.register('./sw.js?v=52', { updateViaCache: 'none' }).catch(() => {});
             });
         }
     </script>
@@ -204,7 +205,9 @@ button#welcome-lang{position:relative;isolation:isolate;width:54px;min-height:44
     <script src="cards-en.js"></script>
     <script src="language-pilot.js"></script>
     <script src="tasks.js?v=57"></script>
-    <script src="script.js?v=60"></script>
+    <script src="card-profile-data.js"></script>
+    <script src="card-profiles.js?v=5"></script>
+    <script src="script.js?v=63"></script>
     <script src="cloud-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="cloud-sync.js?v=58"></script>
