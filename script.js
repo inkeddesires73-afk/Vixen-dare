@@ -608,7 +608,9 @@ function renderLists() {
 
     if (activeEl) {
         activeEl.innerHTML = '';
-        userProgress.activeTasks.forEach(id => {
+        // Sparade aktiva ID:n behålls tills miljövalet drar om på samma nivå.
+        const visibleTaskIds = ENVIRONMENTS[userProgress.environment] ? userProgress.activeTasks : [];
+        visibleTaskIds.forEach(id => {
             const t = VIXEN_DATABASE.find(x => x.id === id);
             if(t) {
                 const view = window.VixenI18n?.card(t) || t;

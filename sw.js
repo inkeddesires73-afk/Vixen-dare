@@ -1,9 +1,9 @@
-const CACHE_NAME = 'vixen-dare-cache-language-full-v4';
+const CACHE_NAME = 'vixen-dare-cache-language-full-v5';
 const ASSETS = [
   './',
   './index.html',
   './style.css?v=50',
-  './script.js?v=59',
+  './script.js?v=60',
   './language-dictionary.js',
   './cards-en.js',
   './language-pilot.js',
